@@ -37,9 +37,10 @@ user's privileges (admin, member, nonmember).
 
 In order to set up the webapp, and run it locally, you need a portal.conf
 configuration file that is properly filled out. This configuration file contains
-the globus app ID, the connect API endpoint, and the location of the kubeconfig
-file. You also need a kubeconfig file, at the location indicated by portal.conf,
-that points to our Kubernetes cluster.
+the globus app ID, the connect API endpoint, and optionally the location of a
+kubeconfig file (`KUBECONFIG`). Without `KUBECONFIG`, the portal uses
+`~/.kube/config` if it exists, and otherwise the in-cluster ServiceAccount of
+the pod it runs in (how it is deployed).
 
 You can run the webapp in a virtual environment, and install the requirements in
 a virtual environment. The command to create a virtual environment is

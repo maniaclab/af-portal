@@ -16,7 +16,7 @@ Dependencies:
 ===============
 
 1. A portal.conf configuration file (af-portal/portal/secrets/portal.conf)
-2. A kubeconfig file (either a file specified in portal.conf, or a file at the default location, ~/.kube/config)
+2. Kubernetes credentials: a kubeconfig file specified in portal.conf, else the file at the default location (~/.kube/config), else the pod's in-cluster ServiceAccount
 
 Example usage:
 ===============
@@ -121,14 +121,26 @@ from portal.app import app, logger
 MAX_LIFETIME_HOURS = 72
 
 namespace = app.config.get("NAMESPACE")
-kubeconfig = app.config.get("KUBECONFIG")
 
-if kubeconfig:
-    config.load_kube_config(config_file=kubeconfig)
-    logger.info(f"Loaded kubeconfig from file {kubeconfig}")
-else:
-    config.load_kube_config()
-    logger.info("Loaded default kubeconfig file")
+
+def load_kubernetes_config(kubeconfig):
+    """Loads the Kubernetes client configuration.
+
+    An explicit kubeconfig file wins. Otherwise config.load_config() uses
+    ~/.kube/config when it exists (local development) and falls back to the
+    pod's in-cluster ServiceAccount token (deployment), so the deployed portal
+    authenticates with a scoped, auto-rotated ServiceAccount instead of a
+    long-lived credential baked into a Secret.
+    """
+    if kubeconfig:
+        config.load_kube_config(config_file=kubeconfig)
+        logger.info(f"Loaded kubeconfig from file {kubeconfig}")
+    else:
+        config.load_config()
+        logger.info("Loaded default kubeconfig or in-cluster config")
+
+
+load_kubernetes_config(app.config.get("KUBECONFIG"))
 
 # Shared across every CoreV1Api/NetworkingV1Api call in this module. Each
 # ApiClient() owns its own urllib3 connection pool, so constructing a fresh
