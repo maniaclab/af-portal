@@ -28,11 +28,18 @@ USER = "reana"
 # 'timestamp without time zone', written by REANA in UTC.
 WINDOW = "w.created >= '2026-01-01' and w.created < '2027-01-01'"
 
+# Longer runs are stuck workflows, not real work; cap each at this many seconds.
+MAX_RUN_SECONDS = 10 * 24 * 3600
+
 PER_USER_SQL = f"""
 with w as (
   select w.*,
     -- Wall-clock run time; stopped workflows end at run_stopped_at.
-    extract(epoch from coalesce(w.run_finished_at, w.run_stopped_at) - w.run_started_at) as run_s
+    extract(epoch from coalesce(w.run_finished_at, w.run_stopped_at) - w.run_started_at) as raw_run_s,
+    -- least() ignores NULLs, so keep never-started/unfinished workflows NULL explicitly.
+    case when coalesce(w.run_finished_at, w.run_stopped_at) is null or w.run_started_at is null then null
+         else least(extract(epoch from coalesce(w.run_finished_at, w.run_stopped_at) - w.run_started_at),
+                    {MAX_RUN_SECONDS}) end as run_s
   from __reana.workflow w where {WINDOW}
 ), daily as (
   select owner_id, created::date as day, count(*) as n,
@@ -51,6 +58,7 @@ with w as (
     coalesce(sum(run_s) filter (where run_s >= 0), 0) as cpu_seconds,
     max(run_s) as longest_cpu_seconds,
     count(*) filter (where run_s < 0) as negative_runtime,
+    count(*) filter (where raw_run_s > {MAX_RUN_SECONDS}) as capped_workflows,
     count(distinct split_part(name, '_', 1)) as distinct_name_prefixes,
     min(created) as first_workflow, max(created) as last_workflow
   from w group by owner_id
@@ -62,7 +70,7 @@ select coalesce(json_agg(json_build_object(
               where lower(a.email) = lower(u.email) and i.method = 'keycloak'),
   'workflows', p.workflows, 'ran', p.ran, 'never_started', p.never_started, 'by_engine', e.by_engine,
   'cpu_seconds', round(p.cpu_seconds), 'longest_cpu_seconds', round(p.longest_cpu_seconds),
-  'negative_runtime', p.negative_runtime,
+  'negative_runtime', p.negative_runtime, 'capped_workflows', p.capped_workflows,
   'busiest_day', d.day, 'busiest_day_workflows', d.n,
   'first_workflow', p.first_workflow, 'last_workflow', p.last_workflow)), '[]')
 from per_user p
@@ -140,7 +148,7 @@ def main() -> None:
         f"Retention: earliest workflow {retention['earliest_workflow']}; REANA was (re)deployed then, so "
         "nothing earlier exists. Over 99% of 2026 workflows have status 'deleted' (workspace retention / "
         "user cleanup), which overwrites the final state, so success/failure is not reported: 'ran' counts "
-        "workflows with a run start time, 'never_started' the rest. cpu_seconds = sum(coalesce(run_finished_at, run_stopped_at) - run_started_at) over workflows, treated as CPU-equivalent time (each workflow's duration summed, so parallel workflows add up). "
+        f"workflows with a run start time, 'never_started' the rest. cpu_seconds = sum(coalesce(run_finished_at, run_stopped_at) - run_started_at) over workflows, treated as CPU-equivalent time (each workflow's duration summed, so parallel workflows add up); each workflow's duration is capped at {MAX_RUN_SECONDS} s (10 days) and capped_workflows counts how many hit the cap. "
         "Almost all volume is automated yadage RECAST scans (a few users submit tens of thousands), so "
         "workflow counts reflect scan size, not effort. af_backup.workflow_stale_20261021 holds 58 "
         "workflows stuck in running/pending that were cleaned up on 2026-10-21; they are still in "
