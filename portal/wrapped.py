@@ -122,10 +122,21 @@ def size(nbytes):
     """Bytes -> '2.6 TB'."""
     if not nbytes:
         return "0 GB"
-    for unit, scale in (("PB", 1e15), ("TB", 1e12), ("GB", 1e9), ("MB", 1e6)):
+    for unit, scale in (
+        ("PB", 1e15),
+        ("TB", 1e12),
+        ("GB", 1e9),
+        ("MB", 1e6),
+        ("kB", 1e3),
+    ):
         if abs(nbytes) >= scale:
             return f"{nbytes / scale:.3g} {unit}"
-    return f"{nbytes:.0f} B"
+    return f"{nbytes:.0f} bytes"
+
+
+def counted(n, singular, plural=None):
+    """The right form of a counted word: counted(1, 'job') -> 'job'."""
+    return singular if n == 1 else (plural or singular + "s")
 
 
 def hour_label(h):
@@ -141,19 +152,22 @@ def say(template, **kw):
     return Markup(template).format(**kw)
 
 
-def rank_phrase(entry, noun):
-    """'#7 of 331 batch users' near the top, a percentile otherwise."""
+def rank_phrase(entry, group):
+    """'#7 of 331 batch users.' near the top, a percentile otherwise."""
     if not entry:
         return None
     if entry.get("show") == "rank":
         return say(
-            "<b>#{r}</b> of {n} {noun}", r=entry["rank"], n=num(entry["of"]), noun=noun
+            "<b>#{r}</b> of {n} {group}.",
+            r=entry["rank"],
+            n=num(entry["of"]),
+            group=group,
         )
     return say(
-        "top <b>{p}%</b> of {n} {noun}",
+        "Top <b>{p}%</b> of {n} {group}.",
         p=entry["top_percent"],
         n=num(entry["of"]),
-        noun=noun,
+        group=group,
     )
 
 
@@ -776,7 +790,8 @@ def build_cards(me, facility, meta):
                     if sbj and sbj < 3600
                     else None,
                     say(
-                        "Your busiest day was <b>{d}</b>: {n} jobs.",
+                        "Your busiest day was <b>{d}</b>: {n} {jobs}.",
+                        jobs=counted(busiest.get("count"), "job"),
                         d=day(busiest.get("date")),
                         n=num(busiest.get("count")),
                     )
@@ -925,7 +940,8 @@ def build_cards(me, facility, meta):
         if codes:
             lines.append(
                 say(
-                    "Most common non-zero exit code: <b>{c}</b> ({n} jobs).",
+                    "Most common non-zero exit code: <b>{c}</b> ({n} {jobs}).",
+                    jobs=counted(codes[0]["jobs"], "job"),
                     c=codes[0]["code"],
                     n=num(codes[0]["jobs"]),
                 )
@@ -933,7 +949,8 @@ def build_cards(me, facility, meta):
         if c.get("avg_queue_wait_minutes") is not None:
             lines.append(
                 say(
-                    "Average wait in the queue: <b>{m}</b> minutes.",
+                    "Average wait in the queue: <b>{m}</b> {minutes}.",
+                    minutes=counted(round(c["avg_queue_wait_minutes"]), "minute"),
                     m=num(c["avg_queue_wait_minutes"], 0),
                 )
             )
@@ -1171,7 +1188,8 @@ def build_cards(me, facility, meta):
             if ssh.get("longest_streak_days", 0) >= 5:
                 lines.append(
                     say(
-                        "Longest streak: <b>{d}</b> days in a row.",
+                        "Longest streak: <b>{d}</b> {days} in a row.",
+                        days=counted(ssh["longest_streak_days"], "day"),
                         d=ssh["longest_streak_days"],
                     )
                 )
@@ -1195,11 +1213,15 @@ def build_cards(me, facility, meta):
                 h=num(v.get("hours", 0)),
             )
             if v.get("launches"):
-                bit += say(" over {n} launches", n=num(v["launches"]))
+                bit += say(
+                    " over {n} {launches}",
+                    n=num(v["launches"]),
+                    launches=counted(v["launches"], "launch", "launches"),
+                )
             lines.append(bit + ".")
             term += [
                 f"$ jupyter lab  # {names.get(key, key)}",
-                f"  {num(v.get('hours', 0))} h, {num(v.get('launches', 0))} launches",
+                f"  {num(v.get('hours', 0))} h, {num(v.get('launches', 0))} {counted(v.get('launches', 0), 'launch', 'launches')}",
             ]
         if jg:
             top = jg["by_product"][:3]
@@ -1249,28 +1271,30 @@ def build_cards(me, facility, meta):
     # 9. services ----------------------------------------------------------
     sx, rn, mc = me.get("servicex"), me.get("reana"), me.get("mcp")
     if sx or rn or mc:
-        lines, head = [], None
+        blocks = []  # (weight, headline, lines); the heaviest leads the card
         if sx:
-            head = say(
-                "ServiceX delivered you <b>{n}</b> events.",
-                n=short(sx.get("events") or 0),
-            )
-            lines.append(
+            events = sx.get("events") or 0
+            sx_lines = [
                 say(
-                    "<b>{r}</b> transform requests over {d} datasets since July.",
+                    "ServiceX: <b>{r}</b> transform {requests} over {d} {datasets} since July, {e} {events} delivered.",
                     r=num(sx["requests"]),
+                    requests=counted(sx["requests"], "request"),
                     d=num(sx.get("distinct_dids")),
+                    datasets=counted(sx.get("distinct_dids"), "dataset"),
+                    e=short(events),
+                    events=counted(events, "event"),
                 )
-            )
-            if fun.get("servicex_events_as_seconds_of_lhc"):
-                lines.append(
+            ]
+            # the comparisons only mean something for a real amount of data
+            if events >= 1e6 and fun.get("servicex_events_as_seconds_of_lhc"):
+                sx_lines.append(
                     say(
                         "That is <b>{s}</b> seconds of LHC bunch crossings.",
                         s=f"{fun['servicex_events_as_seconds_of_lhc']:.3g}",
                     )
                 )
-            if fun.get("servicex_skim_factor"):
-                lines.append(
+            if (sx.get("output_bytes") or 0) >= 1e6 and fun.get("servicex_skim_factor"):
+                sx_lines.append(
                     say(
                         "It read {i} and handed you {o}: a skim factor of <b>{f}</b>.",
                         i=size(sx.get("input_bytes")),
@@ -1278,37 +1302,71 @@ def build_cards(me, facility, meta):
                         f=num(fun["servicex_skim_factor"]),
                     )
                 )
-        if mc:
-            head = head or say(
-                "Your AI agents made <b>{n}</b> tool calls.", n=num(mc["tool_calls"])
-            )
-            lines.append(
-                say(
-                    "Your AI agents made <b>{n}</b> tool calls through the facility’s MCP gateway since August, across {t} tools.",
-                    n=num(mc["tool_calls"]),
-                    t=num(mc.get("distinct_tools")),
+            substantial = events >= 1e6 or sx["requests"] >= 50
+            blocks.append(
+                (
+                    3 if substantial else 0,
+                    say(
+                        "ServiceX delivered you <b>{n}</b> {events}.",
+                        n=short(events),
+                        events=counted(events, "event"),
+                    ),
+                    sx_lines,
                 )
             )
+        if mc:
+            mc_lines = [
+                say(
+                    "Through the facility’s MCP gateway since August, across <b>{t}</b> {tools}.",
+                    t=num(mc.get("distinct_tools")),
+                    tools=counted(mc.get("distinct_tools"), "tool"),
+                )
+            ]
             top = (mc.get("top_tools") or [{}])[0]
             if top.get("tool"):
-                lines.append(
+                mc_lines.append(
                     say(
-                        "Favorite tool: <b>{t}</b>, {n} times.",
+                        "Favorite tool: <b>{t}</b>, {n} {times}.",
                         t=top["tool"],
                         n=num(top["calls"]),
+                        times=counted(top["calls"], "time"),
                     )
                 )
-        if rn:
-            head = head or say(
-                "You ran <b>{n}</b> REANA workflows.", n=num(rn["workflows"])
-            )
-            lines.append(
-                say(
-                    "<b>{n}</b> REANA workflows since March, {h} hours of running.",
-                    n=num(rn["workflows"]),
-                    h=num(rn.get("run_hours", 0)),
+            blocks.append(
+                (
+                    2,
+                    say(
+                        "Your AI agents made <b>{n}</b> tool {calls}.",
+                        n=num(mc["tool_calls"]),
+                        calls=counted(mc["tool_calls"], "call"),
+                    ),
+                    mc_lines,
                 )
             )
+        if rn:
+            blocks.append(
+                (
+                    1,
+                    say(
+                        "You ran <b>{n}</b> REANA {workflows}.",
+                        n=num(rn["workflows"]),
+                        workflows=counted(rn["workflows"], "workflow"),
+                    ),
+                    [
+                        say(
+                            "REANA: <b>{n}</b> {workflows} since March, {h} hours of running.",
+                            n=num(rn["workflows"]),
+                            workflows=counted(rn["workflows"], "workflow"),
+                            h=num(rn.get("run_hours", 0)),
+                        )
+                    ],
+                )
+            )
+        blocks.sort(key=lambda blk: -blk[0])
+        head = blocks[0][1]
+        # every block keeps its first line, even when it leads: that line
+        # says since when the service is counted (part of the year)
+        lines = [line for _, _, block_lines in blocks for line in block_lines]
         cards.append(
             _card(
                 "services",
