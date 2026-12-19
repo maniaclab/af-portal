@@ -83,7 +83,8 @@ def pod_sessions(selector: str, start: str, end: str, days: int = 7) -> dict[str
     kube_pod_info existed, so a lifetime is accurate to about 5 minutes (and
     can run up to 5 minutes long on downsampled data, which lacks staleness
     markers). ``gpus`` is the summed nvidia.com/gpu request of the pod's
-    containers; ``images`` maps container -> image.
+    containers; ``images`` maps container -> image; ``node`` is the node the
+    pod was scheduled on (None if it never was).
     """
     by = "namespace,pod,uid"
     pods: dict[str, dict] = {}
@@ -99,16 +100,20 @@ def pod_sessions(selector: str, start: str, end: str, days: int = 7) -> dict[str
                 "labels": {},
                 "gpus": 0.0,
                 "images": {},
+                "node": None,
             },
         )
 
     for _c0, c1, rng in chunks(start, end, days):
+        # node="" while Pending; a pod is bound to at most one node in its life.
         for r in query(
-            f"max by ({by}) (max_over_time(timestamp(kube_pod_info{{{selector}}})[{rng}:5m]))",
+            f"max by ({by},node) (max_over_time(timestamp(kube_pod_info{{{selector}}})[{rng}:5m]))",
             c1,
         ):
             p = rec(r["metric"])
             p["last_seen"] = max(p["last_seen"] or 0.0, float(r["value"][1]))
+            if r["metric"].get("node"):
+                p["node"] = r["metric"]["node"]
         for r in query(
             f"max by ({by}) (max_over_time(kube_pod_created{{{selector}}}[{rng}]))", c1
         ):
