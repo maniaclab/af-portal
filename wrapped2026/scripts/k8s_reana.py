@@ -38,19 +38,16 @@ with w as (
   select owner_id, created::date as day, count(*) as n,
          row_number() over (partition by owner_id order by count(*) desc, created::date) as rk
   from w group by owner_id, created::date
-), status as (
-  select owner_id, json_object_agg(status, n) as by_status
-  from (select owner_id, status::text, count(*) as n from w group by 1, 2) s group by owner_id
 ), engine as (
   select owner_id, json_object_agg(type_, n) as by_engine
   from (select owner_id, type_, count(*) as n from w group by 1, 2) s group by owner_id
 ), per_user as (
   select owner_id,
     count(*) as workflows,
-    -- 'deleted' hides the final state; recover what the run timestamps still say.
-    count(*) filter (where status = 'deleted' and run_stopped_at is not null) as deleted_after_stop,
-    count(*) filter (where status = 'deleted' and run_stopped_at is null and run_finished_at is not null) as deleted_after_run,
-    count(*) filter (where status = 'deleted' and run_started_at is null) as deleted_never_started,
+    -- 'deleted' overwrites the final status for >99% of workflows, so report
+    -- only whether a workflow ran (has a start time), not whether it succeeded.
+    count(*) filter (where run_started_at is not null) as ran,
+    count(*) filter (where run_started_at is null) as never_started,
     coalesce(sum(run_s) filter (where run_s >= 0), 0) as run_seconds,
     max(run_s) as longest_run_seconds,
     count(*) filter (where run_s < 0) as negative_runtime,
@@ -63,16 +60,13 @@ select coalesce(json_agg(json_build_object(
   'kc_subs', (select coalesce(json_agg(distinct i.id), '[]')
               from public.accounts_user a join public.oauthclient_useridentity i on i.id_user = a.id
               where lower(a.email) = lower(u.email) and i.method = 'keycloak'),
-  'workflows', p.workflows, 'by_status', s.by_status, 'by_engine', e.by_engine,
-  'deleted_after_stop', p.deleted_after_stop, 'deleted_after_run', p.deleted_after_run,
-  'deleted_never_started', p.deleted_never_started,
+  'workflows', p.workflows, 'ran', p.ran, 'never_started', p.never_started, 'by_engine', e.by_engine,
   'run_seconds', round(p.run_seconds), 'longest_run_seconds', round(p.longest_run_seconds),
   'negative_runtime', p.negative_runtime,
   'busiest_day', d.day, 'busiest_day_workflows', d.n,
   'first_workflow', p.first_workflow, 'last_workflow', p.last_workflow)), '[]')
 from per_user p
 join __reana.user_ u on u.id_ = p.owner_id
-join status s on s.owner_id = p.owner_id
 join engine e on e.owner_id = p.owner_id
 left join daily d on d.owner_id = p.owner_id and d.rk = 1
 """
@@ -145,9 +139,8 @@ def main() -> None:
         "subject, then exact unique full name (mapping[].method). "
         f"Retention: earliest workflow {retention['earliest_workflow']}; REANA was (re)deployed then, so "
         "nothing earlier exists. Over 99% of 2026 workflows have status 'deleted' (workspace retention / "
-        "user cleanup), which overwrites the final state: deleted_after_run / deleted_after_stop / "
-        "deleted_never_started recover what the run timestamps still show, but finished vs failed is lost "
-        "for those. run_seconds = sum(coalesce(run_finished_at, run_stopped_at) - run_started_at). "
+        "user cleanup), which overwrites the final state, so success/failure is not reported: 'ran' counts "
+        "workflows with a run start time, 'never_started' the rest. run_seconds = sum(coalesce(run_finished_at, run_stopped_at) - run_started_at). "
         "Almost all volume is automated yadage RECAST scans (a few users submit tens of thousands), so "
         "workflow counts reflect scan size, not effort. af_backup.workflow_stale_20261021 holds 58 "
         "workflows stuck in running/pending that were cleaned up on 2026-10-21; they are still in "
