@@ -8,6 +8,7 @@ cannot write. Credentials never leave the pod.
 from __future__ import annotations
 
 import json
+import re
 import subprocess
 import unicodedata
 from collections import defaultdict
@@ -117,3 +118,22 @@ def write_source(name: str, source: dict, users: dict, unmapped: list) -> Path:
         )
     )
     return path
+
+
+def unescape_jhub(name: str) -> str:
+    """Invert JupyterHub's escapism encoding (``-2e`` -> ``.``, ``-40`` -> ``@``, ...)."""
+    return re.sub(r"-([0-9a-f]{2})", lambda m: chr(int(m.group(1), 16)), name)
+
+
+def map_identity(key: str, users: dict, idmap: dict) -> str | None:
+    """Resolve a service's user key to an AF unix name, or None if it cannot be mapped.
+
+    Tries, in order: the key itself as a unix name, the key as an e-mail, and the
+    key as a Keycloak username. Ambiguous identities were dropped from the
+    lookups when the map was built, so no guess is made here.
+    """
+    if key in users:
+        return key
+    k = key.lower()
+    lk = idmap["lookups"]
+    return lk["email"].get(k) or lk["username"].get(k)
