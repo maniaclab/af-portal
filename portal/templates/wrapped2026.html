@@ -1,0 +1,15 @@
+{% extends "base.html" %} {% block title %} Wrapped {{ year }} {% endblock %} {%
+block assets %}
+<link
+  rel="stylesheet"
+  type="text/css"
+  href="{{ url_for('static', filename='css/wrapped.css') }}"
+/>
+<script defer src="{{ url_for('static', filename='js/wrapped.js') }}"></script>
+{% endblock %} {% block body %}
+<div class="container">
+  {% if preview_of %}
+  <p class="alert alert-warning">Admin preview of {{ preview_of }}'s page.</p>
+  {% endif %} {% include "wrapped_stage.html" %}
+</div>
+{% endblock %}

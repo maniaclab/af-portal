@@ -1,0 +1,420 @@
+/* AF Wrapped. Every card is drawn like a ROOT canvas: white, a black frame,
+   Helvetica, a bold-italic experiment label top left, a stats box top right. */
+.wr-stage {
+  --wr-ink: #000;
+  --wr-paper: #fff;
+  --wr-blue: #2f5fd0;
+  --wr-yellow: #ffd500;
+  --wr-rule: #8a8f98;
+  font-family: "Helvetica Neue", Helvetica, Arial, "Nimbus Sans", sans-serif;
+  color: var(--wr-ink);
+  max-width: 62rem;
+  margin: 1.5rem auto 3rem;
+}
+
+.wr-progress {
+  display: flex;
+  gap: 3px;
+  list-style: none;
+  margin: 0 0 0.75rem;
+  padding: 0;
+}
+.wr-progress li {
+  flex: 1;
+}
+.wr-progress button {
+  display: block;
+  width: 100%;
+  height: 10px;
+  padding: 0;
+  border: 1.5px solid var(--wr-ink);
+  border-radius: 0;
+  background: var(--wr-paper);
+  cursor: pointer;
+}
+.wr-progress button[aria-current="true"],
+.wr-progress button.wr-seen {
+  background: var(--wr-yellow);
+}
+
+.wr-card {
+  position: relative;
+  background: var(--wr-paper);
+  border: 2px solid var(--wr-ink);
+  padding: 1.5rem 1.75rem 1.25rem;
+  margin-bottom: 1.5rem;
+  min-height: 30rem;
+  display: flex;
+  flex-direction: column;
+}
+.wr-card:focus {
+  outline: none;
+}
+.wr-card:focus-visible {
+  outline: 3px solid var(--wr-blue);
+  outline-offset: 3px;
+}
+/* with JavaScript only the current card is shown; without it they stack */
+.wr-js .wr-card[hidden] {
+  display: none;
+}
+
+.wr-label {
+  max-width: calc(100% - 13rem);
+}
+.wr-label p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+.wr-mark {
+  font-weight: 700;
+  font-style: italic;
+  font-size: 1.2rem;
+}
+
+.wr-stats {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.5rem;
+  margin: 0;
+  border: 1.5px solid var(--wr-ink);
+  background: var(--wr-paper);
+  font-size: 0.875rem;
+  min-width: 11rem;
+}
+.wr-stats div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 0.1rem 0.5rem;
+}
+.wr-stats dt {
+  font-weight: 400;
+}
+.wr-stats dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.wr-content {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem 2.5rem;
+  align-items: center;
+  margin-top: 2.25rem;
+}
+.wr-has-figure .wr-content {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+}
+.wr-text h2 {
+  font-size: clamp(1.7rem, 1.1rem + 2.4vw, 2.9rem);
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0 0 1.25rem;
+  max-width: 22ch;
+  text-wrap: balance;
+}
+.wr-card:not(.wr-has-figure) .wr-text h2 {
+  max-width: 26ch;
+}
+.wr-text p {
+  font-size: 1.125rem;
+  line-height: 1.45;
+  margin: 0 0 0.6rem;
+  max-width: 44ch;
+}
+.wr-text b {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.wr-figure {
+  margin: 0;
+}
+.wr-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: inherit;
+}
+.wr-figure svg + svg {
+  margin-top: 1.25rem;
+}
+.wr-card-intro .wr-figure svg {
+  max-width: 26rem;
+  margin: 0 auto;
+}
+
+.wr-foot {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-top: 1.25rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--wr-rule);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+.wr-source {
+  margin: 0;
+  flex: 1 1 14rem;
+}
+.wr-how summary {
+  list-style: none;
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border: 1.5px solid var(--wr-ink);
+  border-radius: 50%;
+  font-weight: 700;
+  font-style: italic;
+  font-family: Georgia, "Times New Roman", serif;
+  cursor: pointer;
+}
+.wr-how summary::-webkit-details-marker {
+  display: none;
+}
+.wr-how[open] summary {
+  background: var(--wr-yellow);
+}
+.wr-how ul {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% + 0.5rem);
+  z-index: 2;
+  margin: 0;
+  padding: 0.75rem 1rem 0.75rem 2rem;
+  background: var(--wr-paper);
+  border: 1.5px solid var(--wr-ink);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+.wr-how li + li {
+  margin-top: 0.3rem;
+}
+.wr-share {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.wr-share[hidden] {
+  display: none;
+}
+.wr-share button {
+  font: inherit;
+  padding: 0.2rem 0.6rem;
+  border: 1.5px solid var(--wr-ink);
+  border-radius: 0;
+  background: var(--wr-paper);
+  color: var(--wr-ink);
+  cursor: pointer;
+}
+.wr-share button:hover {
+  background: var(--wr-yellow);
+}
+.wr-how summary:focus-visible,
+.wr-share button:focus-visible {
+  outline: 3px solid var(--wr-blue);
+  outline-offset: 2px;
+}
+.wr-said {
+  min-width: 4.5rem;
+}
+
+/* Figures animate once each time their card comes on screen (.wr-live is set
+   by the script). Everything is at its final state without it. */
+.wr-figure .wr-grow-y,
+.wr-figure .wr-grow-x,
+.wr-figure .wr-pop,
+.wr-figure .wr-wiggle,
+.wr-figure .wr-slide {
+  transform-box: fill-box;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wr-live .wr-grow-y {
+    transform-origin: 50% 100%;
+    animation: wr-grow-y 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .wr-live .wr-grow-x {
+    transform-origin: 0 50%;
+    animation: wr-grow-x 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(var(--i, 0) * 450ms);
+  }
+  .wr-live .wr-wiggle {
+    animation: wr-wiggle 1.5s cubic-bezier(0.3, 0.7, 0.3, 1) both;
+    animation-delay: 1.2s;
+  }
+  /* the chip's pins twinkle for as long as the card is up */
+  .wr-live .wr-blink {
+    animation: wr-blink var(--t, 1.4s) steps(1, end) var(--d, 0s) infinite;
+  }
+  .wr-live .wr-pop {
+    transform-origin: 50% 50%;
+    animation: wr-pop 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(var(--i, 0) * 30ms);
+  }
+  .wr-live .wr-draw {
+    stroke-dasharray: 1;
+    animation: wr-draw 0.7s ease-out both;
+    animation-delay: calc(250ms + var(--i, 0) * 60ms);
+  }
+  .wr-live .wr-fade {
+    animation: wr-fade 0.4s ease-out both;
+    animation-delay: calc(350ms + var(--i, 0) * 40ms);
+  }
+  .wr-live .wr-slide {
+    animation: wr-slide 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(200ms + var(--i, 0) * 40ms);
+  }
+  /* the plane follows the same arc that is drawn under it, and stops at the top */
+  .wr-live .wr-plane {
+    transform: none;
+    offset-path: path("M70 170Q280 -40 490 170");
+    offset-rotate: auto;
+    animation: wr-fly 1.8s cubic-bezier(0.3, 0.6, 0.3, 1) both;
+  }
+}
+@keyframes wr-grow-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes wr-grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes wr-pop {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+@keyframes wr-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes wr-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes wr-slide {
+  from {
+    transform: translateX(var(--from, 0));
+  }
+}
+@keyframes wr-fly {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 50%;
+  }
+}
+@keyframes wr-wiggle {
+  0% {
+    transform: translateX(var(--from, 0));
+  }
+  55% {
+    transform: translateX(26px);
+  }
+  72% {
+    transform: translateX(-12px);
+  }
+  86% {
+    transform: translateX(5px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+@keyframes wr-blink {
+  0%,
+  55% {
+    stroke: var(--c);
+  }
+  56%,
+  100% {
+    stroke: #000;
+  }
+}
+
+.wr-nav {
+  display: none;
+  justify-content: space-between;
+  align-items: center;
+}
+.wr-js .wr-nav {
+  display: flex;
+}
+.wr-nav button {
+  font: inherit;
+  font-weight: 700;
+  padding: 0.55rem 1.4rem;
+  border: 2px solid var(--wr-ink);
+  border-radius: 0;
+  background: var(--wr-paper);
+  color: var(--wr-ink);
+  cursor: pointer;
+}
+.wr-nav button[data-step="1"] {
+  background: var(--wr-yellow);
+}
+.wr-nav button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.wr-nav button:focus-visible,
+.wr-progress button:focus-visible {
+  outline: 3px solid var(--wr-blue);
+  outline-offset: 2px;
+}
+.wr-count {
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 48rem) {
+  .wr-card {
+    padding: 1.1rem 1rem 1rem;
+    min-height: 0;
+  }
+  .wr-label {
+    max-width: none;
+  }
+  .wr-stats {
+    position: static;
+    margin-top: 0.9rem;
+    align-self: flex-start;
+  }
+  .wr-content,
+  .wr-has-figure .wr-content {
+    grid-template-columns: 1fr;
+    margin-top: 1.25rem;
+  }
+}
+
+@media print {
+  .wr-progress,
+  .wr-share,
+  .wr-nav {
+    display: none !important;
+  }
+  .wr-js .wr-card[hidden] {
+    display: flex;
+  }
+  .wr-card {
+    break-inside: avoid;
+  }
+}

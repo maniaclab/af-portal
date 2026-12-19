@@ -1,0 +1,78 @@
+{# The AF Wrapped story. `cards` comes from portal.wrapped.build_cards(). #}
+<section class="wr-stage" aria-label="Your {{ year }} on the Analysis Facility">
+  <ol class="wr-progress" aria-label="Cards">
+    {% for card in cards %}
+    <li>
+      <button
+        type="button"
+        data-go="{{ loop.index0 }}"
+        aria-label="Card {{ loop.index }} of {{ cards|length }}"
+      ></button>
+    </li>
+    {% endfor %}
+  </ol>
+
+  {% for card in cards %}
+  <article
+    class="wr-card wr-card-{{ card.id }}{% if card.figure %} wr-has-figure{% endif %}"
+    data-card="{{ loop.index0 }}"
+    tabindex="-1"
+  >
+    <header class="wr-label">
+      <p><span class="wr-mark">AF Wrapped</span> Internal</p>
+      <p>{{ card.label }}</p>
+    </header>
+    {% if card.stats %}
+    <dl class="wr-stats">
+      {% for key, value in card.stats %}
+      <div>
+        <dt>{{ key }}</dt>
+        <dd>{{ value }}</dd>
+      </div>
+      {% endfor %}
+    </dl>
+    {% endif %}
+    <div class="wr-content">
+      <div class="wr-text">
+        <h2>{{ card.headline }}</h2>
+        {% for line in card.lines %}
+        <p>{{ line }}</p>
+        {% endfor %}
+      </div>
+      {% if card.figure %}
+      <figure class="wr-figure">{{ card.figure }}</figure>
+      {% endif %}
+    </div>
+    <footer class="wr-foot">
+      {% if card.source %}
+      <p class="wr-source">Source: {{ card.source }}.</p>
+      {% endif %} {% if card.how %}
+      <details class="wr-how">
+        <summary aria-label="How this was computed">
+          <span aria-hidden="true">i</span>
+        </summary>
+        <ul>
+          {% for item in card.how %}
+          <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+      </details>
+      {% endif %}
+      <div class="wr-share" data-text="{{ card.share_text }}" hidden>
+        <button type="button" data-share="text">Copy text</button>
+        <button type="button" data-share="copy">Copy image</button>
+        <button type="button" data-share="save">Save image</button>
+        <span class="wr-said" role="status"></span>
+      </div>
+      <!-- prettier-ignore -->
+      <script type="image/svg+xml" class="wr-share-svg">{{ card.share_svg }}</script>
+    </footer>
+  </article>
+  {% endfor %}
+
+  <nav class="wr-nav" aria-label="Story">
+    <button type="button" data-step="-1">Back</button>
+    <span class="wr-count" aria-live="polite"></span>
+    <button type="button" data-step="1">Next</button>
+  </nav>
+</section>

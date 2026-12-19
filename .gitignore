@@ -21,3 +21,6 @@ __pycache__/
 
 # Python file for running the webapp locally
 run_local.py
+
+# Local Claude session outputs (per-user data)
+Claude outputs/
