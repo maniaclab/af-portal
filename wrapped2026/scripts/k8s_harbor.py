@@ -41,7 +41,9 @@ def main() -> None:
     path = write_source(
         "harbor",
         {
-            "namespace": NS, "workload": "harbor-core / harbor-prod-1 (Crunchy)", "db": DB,
+            "namespace": NS,
+            "workload": "harbor-core / harbor-prod-1 (Crunchy)",
+            "db": DB,
             "queries": [SQL.strip()],
             "notes": (
                 f"audit_log earliest row {ret['earliest']} ({ret['rows']} rows all-time); keyed by Harbor username "
@@ -50,7 +52,8 @@ def main() -> None:
                 "Not a useful per-user 'wrapped' stat."
             ),
         },
-        users, unmapped,
+        users,
+        unmapped,
     )
     print(path, len(users), "users,", len(unmapped), "unmapped")
 

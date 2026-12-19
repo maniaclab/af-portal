@@ -14,7 +14,12 @@ from __future__ import annotations
 
 from k8s_common import WINDOW_SQL, load_identity_map, psql_json, write_source
 
-NS, POD, CTR, DB = "keycloak", "keycloak-prod-pgsql-base1-577b-0", "database", "keycloak-prod"
+NS, POD, CTR, DB = (
+    "keycloak",
+    "keycloak-prod-pgsql-base1-577b-0",
+    "database",
+    "keycloak-prod",
+)
 
 # One row per (user, client): login count and first/last login.
 SQL = f"""
@@ -47,11 +52,21 @@ def main() -> None:
     users: dict[str, dict] = {}
     unmapped: set[str] = set()
     for r in rows:
-        un = idmap["keycloak_id"].get(r["user_id"]) or idmap["email"].get(r["email"] or "")
+        un = idmap["keycloak_id"].get(r["user_id"]) or idmap["email"].get(
+            r["email"] or ""
+        )
         if not un:
             unmapped.add(f"{r['realm']}:{r['email'] or r['user_id']}")
             continue
-        u = users.setdefault(un, {"logins": 0, "clients": {}, "first_login": r["first"], "last_login": r["last"]})
+        u = users.setdefault(
+            un,
+            {
+                "logins": 0,
+                "clients": {},
+                "first_login": r["first"],
+                "last_login": r["last"],
+            },
+        )
         u["logins"] += r["logins"]
         key = f"{r['realm']}/{r['client_id']}"
         u["clients"][key] = u["clients"].get(key, 0) + r["logins"]
@@ -65,7 +80,9 @@ def main() -> None:
     path = write_source(
         "keycloak",
         {
-            "namespace": NS, "workload": "keycloak-prod (Crunchy keycloak-prod-pgsql)", "db": DB,
+            "namespace": NS,
+            "workload": "keycloak-prod (Crunchy keycloak-prod-pgsql)",
+            "db": DB,
             "queries": [SQL.strip(), RETENTION_SQL.strip()],
             "earliest_data": retention["earliest_event"],
             "notes": (
@@ -78,7 +95,9 @@ def main() -> None:
         users,
         sorted(unmapped),
     )
-    print(f"{path}: {len(users)} users, {len(unmapped)} unmapped, earliest {retention['earliest_event']}")
+    print(
+        f"{path}: {len(users)} users, {len(unmapped)} unmapped, earliest {retention['earliest_event']}"
+    )
 
 
 if __name__ == "__main__":

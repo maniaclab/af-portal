@@ -20,7 +20,6 @@ import shlex
 import subprocess
 
 import arrow
-
 from k8s_common import WINDOW_END, write_source
 
 HOST = "head01.af"
@@ -33,9 +32,18 @@ MIRROR_SCHEDD = "head04.af.uchicago.edu"
 # A schedd absent from ES since Dec 1 falls back to the 2026-12-07T14:30Z cutoff.
 ES_SEAM_QUERY = {
     "index": "af_condor*",
-    "body": {"size": 0, "query": {"range": {"RecordTime": {"gte": 1796083200, "format": "epoch_second"}}},
-             "aggs": {"by_schedd": {"terms": {"field": "ScheddName", "size": 20},
-                                    "aggs": {"max_rt": {"max": {"field": "RecordTime"}}}}}},
+    "body": {
+        "size": 0,
+        "query": {
+            "range": {"RecordTime": {"gte": 1796083200, "format": "epoch_second"}}
+        },
+        "aggs": {
+            "by_schedd": {
+                "terms": {"field": "ScheddName", "size": 20},
+                "aggs": {"max_rt": {"max": {"field": "RecordTime"}}},
+            }
+        },
+    },
 }
 DEFAULT_SEAM = 1796653800  # 2026-12-07T14:30:00Z
 SEAMS = {
@@ -48,7 +56,7 @@ SEAMS = {
 # Runs on HOST under /usr/bin/python3. RecordTime follows adstash: CompletionDate
 # when set, else EnteredCurrentStatus. Universe 7 (Scheduler, i.e. DAGMan) and
 # 12 (Local) are housekeeping, not payload, matching the ES extract.
-REMOTE = r'''
+REMOTE = r"""
 import json, sys, collections, datetime, subprocess, zoneinfo
 mode, seams, default_seam, t_end = sys.argv[1], json.loads(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4])
 skip = set(json.loads(sys.argv[5]))
@@ -129,7 +137,7 @@ for name, sad in sources:
     out["schedds"][name] = {"seam": seam, "jobs": n, "oldest_schedd_history_record": oldest_record(name),
                             "source": "htcondordb mirror" if mode == "mirror" else "schedd history"}
 json.dump(out, sys.stdout)
-'''
+"""
 
 
 def main() -> None:
@@ -138,10 +146,27 @@ def main() -> None:
     for host, mode in ((MIRROR_HOST, "mirror"), (HOST, "schedd")):
         proc = subprocess.run(
             # ssh hands its arguments to the remote shell, so quote them as one command.
-            ["ssh", "-o", "BatchMode=yes", host,
-             shlex.join(["/usr/bin/python3", "-", mode, json.dumps(SEAMS), str(DEFAULT_SEAM), str(t_end),
-                         json.dumps([MIRROR_SCHEDD])])],
-            input=REMOTE, capture_output=True, text=True, check=True,
+            [
+                "ssh",
+                "-o",
+                "BatchMode=yes",
+                host,
+                shlex.join(
+                    [
+                        "/usr/bin/python3",
+                        "-",
+                        mode,
+                        json.dumps(SEAMS),
+                        str(DEFAULT_SEAM),
+                        str(t_end),
+                        json.dumps([MIRROR_SCHEDD]),
+                    ]
+                ),
+            ],
+            input=REMOTE,
+            capture_output=True,
+            text=True,
+            check=True,
         )
         part = json.loads(proc.stdout)
         raw["schedds"].update(part["schedds"])
@@ -158,7 +183,17 @@ def main() -> None:
             for d, v in days.items():
                 tot["by_day"][d] = tot["by_day"].get(d, 0) + v
         s = tot["by_schedd"].values()
-        for k in ("jobs", "exit0_jobs", "completed_jobs", "removed_jobs", "core_s", "wall_s", "cpu_s", "gpu_s", "gpu_jobs"):
+        for k in (
+            "jobs",
+            "exit0_jobs",
+            "completed_jobs",
+            "removed_jobs",
+            "core_s",
+            "wall_s",
+            "cpu_s",
+            "gpu_s",
+            "gpu_jobs",
+        ):
             tot[k] = sum(x.get(k, 0) for x in s)
         tot["max_wall_s"] = max(x.get("max_wall_s", 0) for x in s)
         tot["first_rt"] = min(x["first_rt"] for x in s)
@@ -171,13 +206,17 @@ def main() -> None:
         "db": "htcondordb history table (head04) and schedd history files (login01-04)",
         "queries": [
             {"es_seam": ES_SEAM_QUERY, "seams": SEAMS, "default_seam": DEFAULT_SEAM},
-            {"htcondordb_sql": "SELECT Owner, JobStatus, ExitCode, CompletionDate, EnteredCurrentStatus, "
-             "RemoteWallClockTime, CpusProvisioned, RemoteUserCpu, RemoteSysCpu, GpusProvisioned, RequestGPUs "
-             "FROM history WHERE <same constraint as below>"},
-            {"condor_history_constraint": "JobUniverse != 7 && JobUniverse != 12 && "
-             "(CompletionDate > 0 ? CompletionDate : EnteredCurrentStatus) > <seam> && ... < 2027-01-01T00:00Z",
-             "projection": "Owner JobStatus ExitCode CompletionDate EnteredCurrentStatus RemoteWallClockTime "
-             "CpusProvisioned RemoteUserCpu RemoteSysCpu GpusProvisioned RequestGPUs"},
+            {
+                "htcondordb_sql": "SELECT Owner, JobStatus, ExitCode, CompletionDate, EnteredCurrentStatus, "
+                "RemoteWallClockTime, CpusProvisioned, RemoteUserCpu, RemoteSysCpu, GpusProvisioned, RequestGPUs "
+                "FROM history WHERE <same constraint as below>"
+            },
+            {
+                "condor_history_constraint": "JobUniverse != 7 && JobUniverse != 12 && "
+                "(CompletionDate > 0 ? CompletionDate : EnteredCurrentStatus) > <seam> && ... < 2027-01-01T00:00Z",
+                "projection": "Owner JobStatus ExitCode CompletionDate EnteredCurrentStatus RemoteWallClockTime "
+                "CpusProvisioned RemoteUserCpu RemoteSysCpu GpusProvisioned RequestGPUs",
+            },
         ],
         "schedds": raw["schedds"],
         "notes": (

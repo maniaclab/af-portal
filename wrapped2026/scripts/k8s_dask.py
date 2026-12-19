@@ -29,22 +29,51 @@ ES_QUERY = {
     "size": 0,
     "runtime_mappings": {
         # "dask-" + 32 hex chars + "-NNNNNN": characters 5..37 are the cluster id.
-        "dask_cluster": {"type": "keyword", "script": "def b = doc['JobBatchName'].size()==0 ? '' : doc['JobBatchName'].value; if (b.length() > 38) emit(b.substring(5, 37));"},
-        "cpu_wall": {"type": "double", "script": "if (doc['RemoteWallClockTime'].size()>0 && doc['CpusProvisioned'].size()>0) emit(doc['RemoteWallClockTime'].value * doc['CpusProvisioned'].value);"},
+        "dask_cluster": {
+            "type": "keyword",
+            "script": "def b = doc['JobBatchName'].size()==0 ? '' : doc['JobBatchName'].value; if (b.length() > 38) emit(b.substring(5, 37));",
+        },
+        "cpu_wall": {
+            "type": "double",
+            "script": "if (doc['RemoteWallClockTime'].size()>0 && doc['CpusProvisioned'].size()>0) emit(doc['RemoteWallClockTime'].value * doc['CpusProvisioned'].value);",
+        },
     },
-    "query": {"bool": {"filter": [
-        {"range": {"RecordTime": {"gte": str(T0), "lt": str(T1), "format": "epoch_second"}}},
-        {"prefix": {"JobBatchName": "dask-"}},
-    ]}},
-    "aggs": {"o": {"terms": {"field": "Owner", "size": 200}, "aggs": {
-        "clusters": {"cardinality": {"field": "dask_cluster"}},
-        "core_s": {"sum": {"field": "cpu_wall"}},
-        "wall": {"sum": {"field": "RemoteWallClockTime"}},
-        "per_cluster": {"terms": {"field": "dask_cluster", "size": 1, "order": {"_count": "desc"}}},
-        "exit0": {"filter": {"term": {"ExitCode": 0}}},
-        "first": {"min": {"field": "RecordTime"}},
-        "last": {"max": {"field": "RecordTime"}},
-    }}},
+    "query": {
+        "bool": {
+            "filter": [
+                {
+                    "range": {
+                        "RecordTime": {
+                            "gte": str(T0),
+                            "lt": str(T1),
+                            "format": "epoch_second",
+                        }
+                    }
+                },
+                {"prefix": {"JobBatchName": "dask-"}},
+            ]
+        }
+    },
+    "aggs": {
+        "o": {
+            "terms": {"field": "Owner", "size": 200},
+            "aggs": {
+                "clusters": {"cardinality": {"field": "dask_cluster"}},
+                "core_s": {"sum": {"field": "cpu_wall"}},
+                "wall": {"sum": {"field": "RemoteWallClockTime"}},
+                "per_cluster": {
+                    "terms": {
+                        "field": "dask_cluster",
+                        "size": 1,
+                        "order": {"_count": "desc"},
+                    }
+                },
+                "exit0": {"filter": {"term": {"ExitCode": 0}}},
+                "first": {"min": {"field": "RecordTime"}},
+                "last": {"max": {"field": "RecordTime"}},
+            },
+        }
+    },
 }
 
 
@@ -69,7 +98,9 @@ def main() -> None:
             "worker_hours": round(b["wall"]["value"] / 3600, 1),
             "worker_core_hours": round(b["core_s"]["value"] / 3600, 1),
             "worker_jobs_exit0": b["exit0"]["doc_count"],
-            "first_worker_end": arrow.get(int(b["first"]["value_as_string"])).isoformat(),
+            "first_worker_end": arrow.get(
+                int(b["first"]["value_as_string"])
+            ).isoformat(),
             "last_worker_end": arrow.get(int(b["last"]["value_as_string"])).isoformat(),
         }
     path = write_source(
@@ -89,7 +120,8 @@ def main() -> None:
                 "Earliest dask worker record in 2026: 2026-03-18. exit0 is low because workers are condor_rm'd on shutdown."
             ),
         },
-        users, unmapped,
+        users,
+        unmapped,
     )
     print(path, len(users), "users,", len(unmapped), "unmapped")
 

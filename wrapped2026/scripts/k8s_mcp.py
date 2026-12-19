@@ -15,8 +15,16 @@ from k8s_common import WINDOW_SQL, load_identity_map, psql_json, write_source
 
 NS, POD, CTR = "mcp", "mcp-pgsql-base1-r6k9-0", "database"
 BROKERS = {
-    "platform": {"db": "usage", "schema": "broker", "workload": "af-mcp-platform-broker"},
-    "ops": {"db": "opsusage", "schema": "broker-ops", "workload": "af-mcp-ops-platform-broker"},
+    "platform": {
+        "db": "usage",
+        "schema": "broker",
+        "workload": "af-mcp-platform-broker",
+    },
+    "ops": {
+        "db": "opsusage",
+        "schema": "broker-ops",
+        "workload": "af-mcp-ops-platform-broker",
+    },
 }
 
 
@@ -69,7 +77,7 @@ select coalesce(json_object_agg(reporter_subject, n), '{{}}') from (
 
 
 def retention_sql(schema: str) -> str:
-    return f'select json_build_object(\'earliest\', min(ts), \'latest\', max(ts), \'rows\', count(*)) from "{schema}".af_mcp_usage_events'
+    return f"select json_build_object('earliest', min(ts), 'latest', max(ts), 'rows', count(*)) from \"{schema}\".af_mcp_usage_events"
 
 
 def main() -> None:
@@ -81,13 +89,20 @@ def main() -> None:
         ev_sql, fb_sql = events_sql(b["schema"]), feedback_sql(b["schema"])
         queries += [f"-- {label} ({b['db']})\n{ev_sql.strip()}"]
         events = psql_json(NS, POD, CTR, b["db"], ev_sql)
-        has_feedback = psql_json(NS, POD, CTR, b["db"],
-            f"select json_build_object('x', to_regclass('\"{b['schema']}\".af_mcp_feedback_reports') is not null)")["x"]
+        has_feedback = psql_json(
+            NS,
+            POD,
+            CTR,
+            b["db"],
+            f"select json_build_object('x', to_regclass('\"{b['schema']}\".af_mcp_feedback_reports') is not null)",
+        )["x"]
         feedback = psql_json(NS, POD, CTR, b["db"], fb_sql) if has_feedback else {}
         if has_feedback:
             queries.append(f"-- {label} feedback\n{fb_sql.strip()}")
         ret = psql_json(NS, POD, CTR, b["db"], retention_sql(b["schema"]))
-        notes.append(f"{label}: db={b['db']} schema={b['schema']} events {ret['earliest']} .. {ret['latest']} ({ret['rows']} rows, all-time)")
+        notes.append(
+            f"{label}: db={b['db']} schema={b['schema']} events {ret['earliest']} .. {ret['latest']} ({ret['rows']} rows, all-time)"
+        )
         for subject in set(events) | set(feedback):
             un = by_id.get(subject)
             if un is None:
@@ -100,9 +115,13 @@ def main() -> None:
     path = write_source(
         "mcp",
         {
-            "namespace": NS, "workload": "mcp-pgsql (Crunchy) / " + ", ".join(b["workload"] for b in BROKERS.values()),
-            "db": "usage, opsusage", "queries": queries,
-            "notes": " | ".join(notes) + (
+            "namespace": NS,
+            "workload": "mcp-pgsql (Crunchy) / "
+            + ", ".join(b["workload"] for b in BROKERS.values()),
+            "db": "usage, opsusage",
+            "queries": queries,
+            "notes": " | ".join(notes)
+            + (
                 " | users[<unix>] has one block per broker ('platform', 'ops'). subject = Keycloak connect-realm user id."
                 " tool = method, MCP server = service. failures = outcome != 'success'."
                 " Usage events start 2026-08-26 (gateway launch / first retained row), so Jan-Aug 2026 is absent, not zero."
@@ -111,7 +130,8 @@ def main() -> None:
                 " and 2 ids absent from Keycloak (deleted users); together 29 events."
             ),
         },
-        users, sorted(unmapped),
+        users,
+        sorted(unmapped),
     )
     print(path, len(users), "users,", len(unmapped), "unmapped")
 

@@ -33,9 +33,9 @@ cluster.
 **Sources and what I want per user**
 
 1. **JupyterHub / BinderHub** (hub database, and KubeSpawner/BinderHub launch
-   logs or events if the DB has no history): servers launched, total and
-   longest session duration if recorded, distinct images or repos with the top
-   3, GPU sessions, first and last launch.
+   logs or events if the DB has no history): servers launched, total and longest
+   session duration if recorded, distinct images or repos with the top 3, GPU
+   sessions, first and last launch.
 2. **af-portal JupyterLab notebooks** (deprecated path; pods labelled by owner
    if any history survives, e.g. in events or Prometheus `kube_pod_labels`):
    notebooks created, total pod-hours, GPU pod-hours.
@@ -45,12 +45,11 @@ cluster.
 4. **REANA** (reana-db Postgres): workflows by final status, total run time,
    workflow engine counts (serial / snakemake / yadage / cwl), busiest day.
 5. **MCP platform** (the UChicago ATLAS AF MCP gateway DB): tool calls, distinct
-   tools with the top 5, distinct MCP servers, failures, feedback reports
-   filed, first and last call, calls per month.
+   tools with the top 5, distinct MCP servers, failures, feedback reports filed,
+   first and last call, calls per month.
 6. **coffea-casa** (hub DB): sessions and, importantly, the mapping from its
    user keys (they look like `first-2elast-40cern-2ech`, an escaped e-mail) to
-   AF unix names. Elasticsearch has 65 coffea-casa users I can't currently
-   join.
+   AF unix names. Elasticsearch has 65 coffea-casa users I can't currently join.
 7. **Keycloak** (event store, if login events are retained): logins per user,
    distinct clients with the top 3, first and last login.
 8. **Dask** (dask-gateway or dask-kubernetes, if deployed): clusters created,
@@ -58,18 +57,18 @@ cluster.
 9. **HTCondor history after 2026-12-07** (the `af_condor` feed in ES stopped
    that day): from each schedd (head01, head04, login01–04), per Owner for
    `CompletionDate`/`EnteredCurrentStatus` after `2026-12-07T14:30:00Z`: jobs,
-   exit-0 jobs, removed jobs, Σ `RemoteWallClockTime*CpusProvisioned`,
-   Σ `RemoteUserCpu+RemoteSysCpu`, GPU-seconds, max `RemoteWallClockTime`,
-   excluding `JobUniverse` 7 and 12. If you can see why `condor_adstash`
-   stopped shipping, tell me; fixing that feed is better than this extract.
+   exit-0 jobs, removed jobs, Σ `RemoteWallClockTime*CpusProvisioned`, Σ
+   `RemoteUserCpu+RemoteSysCpu`, GPU-seconds, max `RemoteWallClockTime`,
+   excluding `JobUniverse` 7 and 12. If you can see why `condor_adstash` stopped
+   shipping, tell me; fixing that feed is better than this extract.
 
 **Also report**
 
 - For each source: retention (earliest row you can see), how users are keyed,
   and anything that makes the numbers untrustworthy.
-- Anything else in the cluster with per-user 2026 history that would make a
-  good "wrapped" stat (Prometheus per-user pod CPU/GPU, Harbor pushes, Open
-  WebUI / AF assistant usage, XCache per-user if it exists).
+- Anything else in the cluster with per-user 2026 history that would make a good
+  "wrapped" stat (Prometheus per-user pod CPU/GPU, Harbor pushes, Open WebUI /
+  AF assistant usage, XCache per-user if it exists).
 
 Finish with a short table: source, users found, users unmapped, earliest data,
 file written.
