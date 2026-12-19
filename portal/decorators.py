@@ -224,7 +224,7 @@ def admins_only(fn):
             return redirect(url_for("login", next=request.url))
         if _session_role() == "admin":
             return fn(*args, **kwargs)
-        return render_template("404.html")
+        return render_template("404.html"), 404
 
     return inner
 

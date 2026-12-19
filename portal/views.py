@@ -26,6 +26,7 @@ from portal import (
     decorators,
     downtime,
     email,
+    error_pages,
     jupyterlab,
     math,
     services,
@@ -651,14 +652,7 @@ def remove_group(group_name):
     return redirect(url_for("groups", group_name="root.atlas-af"))
 
 
-@app.errorhandler(404)
-def not_found(e):
-    return render_template("404.html")
-
-
-@app.errorhandler(500)
-def internal_server_error(e):
-    return render_template("500.html")
+error_pages.register(app)
 
 
 @app.after_request
