@@ -48,8 +48,8 @@ with w as (
     -- only whether a workflow ran (has a start time), not whether it succeeded.
     count(*) filter (where run_started_at is not null) as ran,
     count(*) filter (where run_started_at is null) as never_started,
-    coalesce(sum(run_s) filter (where run_s >= 0), 0) as run_seconds,
-    max(run_s) as longest_run_seconds,
+    coalesce(sum(run_s) filter (where run_s >= 0), 0) as cpu_seconds,
+    max(run_s) as longest_cpu_seconds,
     count(*) filter (where run_s < 0) as negative_runtime,
     count(distinct split_part(name, '_', 1)) as distinct_name_prefixes,
     min(created) as first_workflow, max(created) as last_workflow
@@ -61,7 +61,7 @@ select coalesce(json_agg(json_build_object(
               from public.accounts_user a join public.oauthclient_useridentity i on i.id_user = a.id
               where lower(a.email) = lower(u.email) and i.method = 'keycloak'),
   'workflows', p.workflows, 'ran', p.ran, 'never_started', p.never_started, 'by_engine', e.by_engine,
-  'run_seconds', round(p.run_seconds), 'longest_run_seconds', round(p.longest_run_seconds),
+  'cpu_seconds', round(p.cpu_seconds), 'longest_cpu_seconds', round(p.longest_cpu_seconds),
   'negative_runtime', p.negative_runtime,
   'busiest_day', d.day, 'busiest_day_workflows', d.n,
   'first_workflow', p.first_workflow, 'last_workflow', p.last_workflow)), '[]')
@@ -140,7 +140,7 @@ def main() -> None:
         f"Retention: earliest workflow {retention['earliest_workflow']}; REANA was (re)deployed then, so "
         "nothing earlier exists. Over 99% of 2026 workflows have status 'deleted' (workspace retention / "
         "user cleanup), which overwrites the final state, so success/failure is not reported: 'ran' counts "
-        "workflows with a run start time, 'never_started' the rest. run_seconds = sum(coalesce(run_finished_at, run_stopped_at) - run_started_at). "
+        "workflows with a run start time, 'never_started' the rest. cpu_seconds = sum(coalesce(run_finished_at, run_stopped_at) - run_started_at) over workflows, treated as CPU-equivalent time (each workflow's duration summed, so parallel workflows add up). "
         "Almost all volume is automated yadage RECAST scans (a few users submit tens of thousands), so "
         "workflow counts reflect scan size, not effort. af_backup.workflow_stale_20261021 holds 58 "
         "workflows stuck in running/pending that were cleaned up on 2026-10-21; they are still in "
