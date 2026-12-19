@@ -33,7 +33,7 @@ def _install_fake_portal_app():
 @pytest.fixture(scope="module")
 def jupyterlab():
     _install_fake_portal_app()
-    with patch("kubernetes.config.load_kube_config"):
+    with patch("kubernetes.config.load_config"):
         import portal.jupyterlab as jupyterlab_module
     return jupyterlab_module
 
@@ -150,6 +150,37 @@ class TestSharedApiClient:
         assert len(seen_api_clients) == 2
         assert seen_api_clients[0] is not None
         assert seen_api_clients[0] is seen_api_clients[1]
+
+
+class TestLoadKubernetesConfig:
+    """The portal authenticates with an explicit kubeconfig file when one is
+    configured, and otherwise lets the client library pick ~/.kube/config
+    (local development) or the pod's in-cluster ServiceAccount (deployment)."""
+
+    def test_explicit_kubeconfig_file_is_loaded(self, jupyterlab, monkeypatch):
+        load_kube_config = MagicMock()
+        load_config = MagicMock()
+        monkeypatch.setattr(jupyterlab.config, "load_kube_config", load_kube_config)
+        monkeypatch.setattr(jupyterlab.config, "load_config", load_config)
+
+        jupyterlab.load_kubernetes_config("/path/to/kubeconfig")
+
+        load_kube_config.assert_called_once_with(config_file="/path/to/kubeconfig")
+        load_config.assert_not_called()
+
+    @pytest.mark.parametrize("kubeconfig", [None, ""])
+    def test_no_kubeconfig_falls_back_to_default_or_incluster(
+        self, jupyterlab, monkeypatch, kubeconfig
+    ):
+        load_kube_config = MagicMock()
+        load_config = MagicMock()
+        monkeypatch.setattr(jupyterlab.config, "load_kube_config", load_kube_config)
+        monkeypatch.setattr(jupyterlab.config, "load_config", load_config)
+
+        jupyterlab.load_kubernetes_config(kubeconfig)
+
+        load_config.assert_called_once_with()
+        load_kube_config.assert_not_called()
 
 
 def _make_node(
