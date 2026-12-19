@@ -6,6 +6,7 @@ from pathlib import Path
 from unittest.mock import MagicMock
 
 import flask
+import jinja2
 import pytest
 
 PORTAL_DIR = Path(__file__).parent.parent / "portal"
@@ -126,6 +127,47 @@ class TestValidateNotebookDuration:
             view()
 
             assert called == [True]
+
+
+class TestAdminsOnly:
+    """Non-admins get the "not found" page with a real 404 status, so the
+    route looks the same as one that does not exist."""
+
+    @pytest.fixture
+    def profile(self, decorators):
+        """Return the connect.get_user_profile stub and reset it afterwards."""
+        stub = sys.modules["portal.connect"].get_user_profile
+        yield stub
+        stub.reset_mock(return_value=True)
+        stub.return_value = None
+
+    def _call(self, decorators, flask_app):
+        flask_app.jinja_env.loader = jinja2.DictLoader({"404.html": "not found page"})
+        with flask_app.test_request_context("/admin/thing"):
+            flask.session["is_authenticated"] = True
+            flask.session["unix_name"] = "jdoe"
+            called = []
+
+            @decorators.admins_only
+            def view():
+                called.append(True)
+                return "ok"
+
+            return called, flask.make_response(view())
+
+    def test_admin_is_allowed(self, decorators, flask_app, profile):
+        profile.return_value = {"role": "admin"}
+        called, response = self._call(decorators, flask_app)
+        assert called == [True]
+        assert response.status_code == 200
+
+    @pytest.mark.parametrize("role", ["active", "pending", "nonmember"])
+    def test_non_admin_gets_404(self, decorators, flask_app, profile, role):
+        profile.return_value = {"role": role}
+        called, response = self._call(decorators, flask_app)
+        assert called == []
+        assert response.status_code == 404
+        assert response.get_data(as_text=True) == "not found page"
 
 
 class TestServiceEnabled:
