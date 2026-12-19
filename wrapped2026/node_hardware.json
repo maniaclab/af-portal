@@ -1,0 +1,82 @@
+{
+  "_about": "Worker-node hardware classes for AF Wrapped. HTCondor job ads do not record the CPU model or GPU device, so build_wrapped.py joins each job's StartdName to this table. Sources: condor_status machine ads (CpuFamily/CpuModelNumber/DetectedCpus, GPUs_DeviceName) on 2026-12-19 and NetBox device types. CPU codenames were derived from family/model numbers; cpu_model is the /proc/cpuinfo model name read on sample nodes on 2026-12-19 (see each basis).",
+  "cpu_classes": {
+    "amd-rome": {
+      "label": "AMD EPYC “Rome” (Zen 2)",
+      "server": "Dell PowerEdge R7525",
+      "threads_per_node": 96,
+      "in_service": 2021,
+      "cpu_family_model": "23/49",
+      "nodes": "c001-c019",
+      "cpu_model": "AMD EPYC 7402 24-Core Processor",
+      "basis": "/proc/cpuinfo on c001 (96 threads); c001-c019 all PowerEdge R7525 with 96 threads (node-exporter node_dmi_info + count(node_cpu_seconds_total{mode=idle}) on 2026-12-19)"
+    },
+    "intel-icelake": {
+      "label": "Intel Xeon “Ice Lake”",
+      "server": "Dell PowerEdge R750",
+      "threads_per_node": 112,
+      "in_service": 2021,
+      "cpu_family_model": "6/106",
+      "nodes": "c020-c035",
+      "basis": "/proc/cpuinfo on c034 (112 threads); c020-c035 all PowerEdge R750 with 112 threads (node-exporter node_dmi_info + count(node_cpu_seconds_total{mode=idle}) on 2026-12-19). c020 not read directly: cordoned, no running pod",
+      "cpu_model": "Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz"
+    },
+    "intel-broadwell": {
+      "label": "Intel Xeon E5 v4 “Broadwell”",
+      "server": "Dell PowerEdge R630",
+      "threads_per_node": 40,
+      "in_service": 2016,
+      "cpu_family_model": "6/79",
+      "nodes": "c036-c110",
+      "basis": "/proc/cpuinfo on c036, c083, c110; c036-c110 all PowerEdge R630 (node-exporter node_dmi_info + count(node_cpu_seconds_total{mode=idle}) on 2026-12-19), 40 threads except c083",
+      "cpu_model": "Intel(R) Xeon(R) CPU E5-2640 v4 @ 2.40GHz",
+      "exceptions": {
+        "c083": "20 threads (same CPU model): one socket or SMT off; seen in /proc/cpuinfo and node-exporter"
+      }
+    },
+    "amd-bergamo": {
+      "label": "AMD EPYC “Bergamo” (Zen 4c)",
+      "server": "Gigabyte R283-Z96",
+      "threads_per_node": 512,
+      "in_service": 2024,
+      "cpu_family_model": "25/160",
+      "nodes": "c111-c115",
+      "basis": "/proc/cpuinfo on c111, c112, c113, c114 (512 threads each); all Giga Computing R283-Z96 (node-exporter node_dmi_info + count(node_cpu_seconds_total{mode=idle}) on 2026-12-19). c115 is not a k8s node and has no node-exporter: same hardware per Giordon, not checked",
+      "cpu_model": "AMD EPYC 9754 128-Core Processor"
+    },
+    "intel-skylake-gpu": {
+      "label": "Intel Xeon “Skylake” (GPU node)",
+      "server": "Supermicro SYS-4029GP-TRT",
+      "threads_per_node": 48,
+      "in_service": 2019,
+      "cpu_family_model": "6/85",
+      "nodes": "g003,g006,g007",
+      "basis": "/proc/cpuinfo on g003, g006 (48 threads); g003, g006, g007 all Supermicro SYS-4029GP-TRT with 48 threads (node-exporter node_dmi_info + count(node_cpu_seconds_total{mode=idle}) on 2026-12-19). g007 not read directly: kubelet exec timed out",
+      "cpu_model": "Intel(R) Xeon(R) Gold 6146 CPU @ 3.20GHz"
+    }
+  },
+  "gpu_nodes": {
+    "g006": {
+      "device": "NVIDIA GeForce RTX 2080 Ti",
+      "gpus": 8,
+      "memory_gb": 11,
+      "basis": "k8s node label nvidia.com/gpu.product=NVIDIA-GeForce-RTX-2080-Ti, nvidia.com/gpu.count=8 (2026-12-19); af_monitoring counts 24 RTX 2080 Ti = 3 x 8; machine ad (GPUs_DeviceName)"
+    },
+    "g003": {
+      "device": "NVIDIA GeForce RTX 2080 Ti",
+      "gpus": 8,
+      "memory_gb": 11,
+      "basis": "k8s node label nvidia.com/gpu.product=NVIDIA-GeForce-RTX-2080-Ti, nvidia.com/gpu.count=8 (2026-12-19); af_monitoring counts 24 RTX 2080 Ti = 3 x 8"
+    },
+    "g007": {
+      "device": "NVIDIA GeForce RTX 2080 Ti",
+      "gpus": 8,
+      "memory_gb": 11,
+      "basis": "k8s node label nvidia.com/gpu.product=NVIDIA-GeForce-RTX-2080-Ti, nvidia.com/gpu.count=8 (2026-12-19); af_monitoring counts 24 RTX 2080 Ti = 3 x 8"
+    }
+  },
+  "other": {
+    "UNKNOWN": "no StartdName on the job record (mostly jobs removed before they ran)",
+    "*.mwt2.org": "ran on MWT2 Tier-2 workers"
+  }
+}

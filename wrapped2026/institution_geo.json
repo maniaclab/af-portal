@@ -1,0 +1,1320 @@
+{
+  "_about": "Institution names as entered in users.json mapped to a canonical name (merging spelling variants), country, US state or Canadian province, and IANA time zone. Reviewed 2026-12-19. Generic entries (CNRS, INFN) carry country and time zone only. Used by build_wrapped.py for institution, region, country and time-zone ranks. Edit and rerun the build.",
+  "institutions": {
+    "AGH University of Krakow, Faculty of Physics and Applied Computer Science, Krakow": {
+      "canonical": "AGH University of Krakow",
+      "country": "Poland",
+      "region": null,
+      "timezone": "Europe/Warsaw"
+    },
+    "Adelaide University": {
+      "canonical": "University of Adelaide",
+      "country": "Australia",
+      "region": null,
+      "timezone": "Australia/Adelaide"
+    },
+    "African Institute for Mathematical Sciences": {
+      "canonical": "African Institute for Mathematical Sciences",
+      "country": "South Africa",
+      "region": null,
+      "timezone": "Africa/Johannesburg"
+    },
+    "Annecy": {
+      "canonical": "LAPP Annecy",
+      "country": "France",
+      "region": null,
+      "timezone": "Europe/Paris"
+    },
+    "Argonne National Laboratory": {
+      "canonical": "Argonne National Laboratory",
+      "country": "United States",
+      "region": "Illinois",
+      "timezone": "America/Chicago"
+    },
+    "BNL": {
+      "canonical": "Brookhaven National Laboratory",
+      "country": "United States",
+      "region": "New York",
+      "timezone": "America/New_York"
+    },
+    "Baku, Institute of Physics, Azerbaijan Academy of Sciences": {
+      "canonical": "Institute of Physics, Baku",
+      "country": "Azerbaijan",
+      "region": null,
+      "timezone": "Asia/Baku"
+    },
+    "Bern": {
+      "canonical": "University of Bern",
+      "country": "Switzerland",
+      "region": null,
+      "timezone": "Europe/Zurich"
+    },
+    "Boston University": {
+      "canonical": "Boston University",
+      "country": "United States",
+      "region": "Massachusetts",
+      "timezone": "America/New_York"
+    },
+    "Brandeis": {
+      "canonical": "Brandeis University",
+      "country": "United States",
+      "region": "Massachusetts",
+      "timezone": "America/New_York"
+    },
+    "Brandeis University": {
+      "canonical": "Brandeis University",
+      "country": "United States",
+      "region": "Massachusetts",
+      "timezone": "America/New_York"
+    },
+    "Brookhaven National Lab": {
+      "canonical": "Brookhaven National Laboratory",
+      "country": "United States",
+      "region": "New York",
+      "timezone": "America/New_York"
+    },
+    "Brookhaven National Laboratory": {
+      "canonical": "Brookhaven National Laboratory",
+      "country": "United States",
+      "region": "New York",
+      "timezone": "America/New_York"
+    },
+    "Bucharest IFIN-HH": {
+      "canonical": "IFIN-HH Bucharest",
+      "country": "Romania",
+      "region": null,
+      "timezone": "Europe/Bucharest"
+    },
+    "CERN": {
+      "canonical": "CERN",
+      "country": "Switzerland",
+      "region": null,
+      "timezone": "Europe/Zurich"
+    },
+    "CNRS": {
+      "canonical": "CNRS",
+      "country": "France",
+      "region": null,
+      "timezone": "Europe/Paris"
+    },
+    "California State University East Bay": {
+      "canonical": "California State University, East Bay",
+      "country": "United States",
+      "region": "California",
+      "timezone": "America/Los_Angeles"
+    },
+    "California State University Fresno": {
+      "canonical": "California State University, Fresno",
+      "country": "United States",
+      "region": "California",
+      "timezone": "America/Los_Angeles"
+    },
+    "California State University Stanislaus": {
+      "canonical": "California State University, Stanislaus",
+      "country": "United States",
+      "region": "California",
+      "timezone": "America/Los_Angeles"
+    },
+    "California State University, Fresno": {
+      "canonical": "California State University, Fresno",
+      "country": "United States",
+      "region": "California",
+      "timezone": "America/Los_Angeles"
+    },
+    "California State University, Northridge": {
+      "canonical": "California State University, Northridge",
+      "country": "United States",
+      "region": "California",
+      "timezone": "America/Los_Angeles"
+    },
+    "Cambridge": {
+      "canonical": "University of Cambridge",
+      "country": "United Kingdom",
+      "region": null,
+      "timezone": "Europe/London"
+    },
+    "Carleton University": {
+      "canonical": "Carleton University",
+      "country": "Canada",
+      "region": "Ontario",
+      "timezone": "America/Toronto"
+    },
+    "Centre de Physique des Particules de Marseille,  IN2P3-CNRS": {
+      "canonical": "CPPM Marseille",
+      "country": "France",
+      "region": null,
+      "timezone": "Europe/Paris"
+    },
+    "Columbia University": {
+      "canonical": "Columbia University",
+      "country": "United States",
+      "region": "New York",
+      "timezone": "America/New_York"
+    },
+    "Czech Technical University in Prague": {
+      "canonical": "Czech Technical University in Prague",
+      "country": "Czechia",
+      "region": null,
+      "timezone": "Europe/Prague"
+    },
+    "DESY": {
+      "canonical": "DESY",
+      "country": "Germany",
+      "region": null,
+      "timezone": "Europe/Berlin"
+    },
+    "DESY, Hamburg and Zeuthen": {
+      "canonical": "DESY",
+      "country": "Germany",
+      "region": null,
+      "timezone": "Europe/Berlin"
+    },
+    "Deutsches Elektronen-Synchrotron DESY": {
+      "canonical": "DESY",
+      "country": "Germany",
+      "region": null,
+      "timezone": "Europe/Berlin"
+    },
+    "Duke University": {
+      "canonical": "Duke University",
+      "country": "United States",
+      "region": "North Carolina",
+      "timezone": "America/New_York"
+    },
+    "East Tennessee State University": {
+      "canonical": "East Tennessee State University",
+      "country": "United States",
+      "region": "Tennessee",
+      "timezone": "America/New_York"
+    },
+    "Edinburgh": {
+      "canonical": "University of Edinburgh",
+      "country": "United Kingdom",
+      "region": null,
+      "timezone": "Europe/London"
+    },
+    "FZU": {
+      "canonical": "Institute of Physics, Czech Academy of Sciences",
+      "country": "Czechia",
+      "region": null,
+      "timezone": "Europe/Prague"
+    },
+    "Faculte des Sciences Ain Chock, Universite Hassan II": {
+      "canonical": "Hassan II University of Casablanca",
+      "country": "Morocco",
+      "region": null,
+      "timezone": "Africa/Casablanca"
+    },
+    "Faculte des Sciences Ain Chock, Universite Hassan II, Casablanca": {
+      "canonical": "Hassan II University of Casablanca",
+      "country": "Morocco",
+      "region": null,
+      "timezone": "Africa/Casablanca"
+    },
+    "Geneva": {
+      "canonical": "University of Geneva",
+      "country": "Switzerland",
+      "region": null,
+      "timezone": "Europe/Zurich"
+    },
+    "Genova": {
+      "canonical": "INFN Genova",
+      "country": "Italy",
+      "region": null,
+      "timezone": "Europe/Rome"
+    },
+    "Georg-August-Universitaet Goettingen": {
+      "canonical": "University of Göttingen",
+      "country": "Germany",
+      "region": null,
+      "timezone": "Europe/Berlin"
+    },
+    "Harvard University": {
+      "canonical": "Harvard University",
+      "country": "United States",
+      "region": "Massachusetts",
+      "timezone": "America/New_York"
+    },
+    "Hassan II University of Casablanca": {
+      "canonical": "Hassan II University of Casablanca",
+      "country": "Morocco",
+      "region": null,
+      "timezone": "Africa/Casablanca"
+    },
+    "Hefei": {
+      "canonical": "University of Science and Technology of China",
+      "country": "China",
+      "region": null,
+      "timezone": "Asia/Shanghai"
+    },
+    "Heidelberg KIP": {
+      "canonical": "Heidelberg University",
+      "country": "Germany",
+      "region": null,
+      "timezone": "Europe/Berlin"
+    },
+    "Horia Hulubei National Institute for R&D in Physics and Nuclear Engineering": {
+      "canonical": "IFIN-HH Bucharest",
+      "country": "Romania",
+      "region": null,
+      "timezone": "Europe/Bucharest"
+    },
+    "Humbold Univercity of Burrlin": {
+      "canonical": "Humboldt University of Berlin",
+      "country": "Germany",
+      "region": null,
+      "timezone": "Europe/Berlin"
+    },
+    "Humboldt University Berlin": {
+      "canonical": "Humboldt University of Berlin",
+      "country": "Germany",
+      "region": null,
+      "timezone": "Europe/Berlin"
+    },
+    "Humboldt-University Berlin": {
+      "canonical": "Humboldt University of Berlin",
+      "country": "Germany",
+      "region": null,
+      "timezone": "Europe/Berlin"
+    },
+    "Humboldt-Universität zu Berlin": {
+      "canonical": "Humboldt University of Berlin",
+      "country": "Germany",
+      "region": null,
+      "timezone": "Europe/Berlin"
+    },
+    "ICEPP, University of Tokyo": {
+      "canonical": "University of Tokyo",
+      "country": "Japan",
+      "region": null,
+      "timezone": "Asia/Tokyo"
+    },
+    "IFAE": {
+      "canonical": "IFAE Barcelona",
+      "country": "Spain",
+      "region": null,
+      "timezone": "Europe/Madrid"
+    },
+    "IFAE - Institut de Fisica d'Altes Energies, Barcelona": {
+      "canonical": "IFAE Barcelona",
+      "country": "Spain",
+      "region": null,
+      "timezone": "Europe/Madrid"
+    },
+    "IFAE, Barcelona": {
+      "canonical": "IFAE Barcelona",
+      "country": "Spain",
+      "region": null,
+      "timezone": "Europe/Madrid"
+    },
+    "IFAE-Barcelona": {
+      "canonical": "IFAE Barcelona",
+      "country": "Spain",
+      "region": null,
+      "timezone": "Europe/Madrid"
+    },
+    "IHEP Beijing": {
+      "canonical": "IHEP Beijing",
+      "country": "China",
+      "region": null,
+      "timezone": "Asia/Shanghai"
+    },
+    "IIT Kanpur, India": {
+      "canonical": "IIT Kanpur",
+      "country": "India",
+      "region": null,
+      "timezone": "Asia/Kolkata"
+    },
+    "IJCLab": {
+      "canonical": "IJCLab Orsay",
+      "country": "France",
+      "region": null,
+      "timezone": "Europe/Paris"
+    },
+    "INFN - Istituto Nazionale di Fisica Nucleare": {
+      "canonical": "INFN",
+      "country": "Italy",
+      "region": null,
+      "timezone": "Europe/Rome"
+    },
+    "INFN Bologna": {
+      "canonical": "INFN Bologna",
+      "country": "Italy",
+      "region": null,
+      "timezone": "Europe/Rome"
+    },
+    "INFN CNAF": {
+      "canonical": "INFN CNAF",
+      "country": "Italy",
+      "region": null,
+      "timezone": "Europe/Rome"
+    },
+    "INFN Gruppo Collegato di Udine": {
+      "canonical": "INFN Udine",
+      "country": "Italy",
+      "region": null,
+      "timezone": "Europe/Rome"
+    },
+    "INFN Pisa": {
+      "canonical": "INFN Pisa",
+      "country": "Italy",
+      "region": null,
+      "timezone": "Europe/Rome"
+    },
+    "INFN Roma": {
+      "canonical": "INFN Roma",
+      "country": "Italy",
+      "region": null,
+      "timezone": "Europe/Rome"
+    },
+    "INFN Roma and Sapienza Universita di Roma, Dipartimento di Fisica": {
+      "canonical": "INFN Roma",
+      "country": "Italy",
+      "region": null,
+      "timezone": "Europe/Rome"
+    },
+    "IRFU, CEA, Université Paris-Saclay": {
+      "canonical": "CEA Saclay (Irfu)",
+      "country": "France",
+      "region": null,
+      "timezone": "Europe/Paris"
+    },
+    "IRIS-HEP Fellow 2026": {
+      "canonical": "Princeton University",
+      "country": "United States",
+      "region": "New Jersey",
+      "timezone": "America/New_York",
+      "note": "not an institution; placed at Princeton (IRIS-HEP) by decision"
+    },
+    "IU": {
+      "canonical": "Indiana University",
+      "country": "United States",
+      "region": "Indiana",
+      "timezone": "America/Indiana/Indianapolis"
+    },
+    "Ibn Tofail University, Morocco": {
+      "canonical": "Ibn Tofail University",
+      "country": "Morocco",
+      "region": null,
+      "timezone": "Africa/Casablanca"
+    },
+    "Illinois institute of technology": {
+      "canonical": "Illinois Institute of Technology",
+      "country": "United States",
+      "region": "Illinois",
+      "timezone": "America/Chicago"
+    },
+    "Indiana University": {
+      "canonical": "Indiana University",
+      "country": "United States",
+      "region": "Indiana",
+      "timezone": "America/Indiana/Indianapolis"
+    },
+    "Institut de Física d’Altes Energies (IFAE)": {
+      "canonical": "IFAE Barcelona",
+      "country": "Spain",
+      "region": null,
+      "timezone": "Europe/Madrid"
+    },
+    "Institute Czech Technical University in Prague.": {
+      "canonical": "Czech Technical University in Prague",
+      "country": "Czechia",
+      "region": null,
+      "timezone": "Europe/Prague"
+    },
+    "Institute of Nuclear Physics, Krakow, Poland": {
+      "canonical": "Institute of Nuclear Physics, Krakow",
+      "country": "Poland",
+      "region": null,
+      "timezone": "Europe/Warsaw"
+    },
+    "Institute of Physics, Czech Academy of Sciences": {
+      "canonical": "Institute of Physics, Czech Academy of Sciences",
+      "country": "Czechia",
+      "region": null,
+      "timezone": "Europe/Prague"
+    },
+    "Institute of Science Tokyo": {
+      "canonical": "Institute of Science Tokyo",
+      "country": "Japan",
+      "region": null,
+      "timezone": "Asia/Tokyo"
+    },
+    "Instituto de Fisica Corpuscuslar (IFIC)": {
+      "canonical": "IFIC Valencia",
+      "country": "Spain",
+      "region": null,
+      "timezone": "Europe/Madrid"
+    },
+    "Instituto de Física La Plata": {
+      "canonical": "Universidad Nacional de La Plata",
+      "country": "Argentina",
+      "region": null,
+      "timezone": "America/Argentina/Buenos_Aires"
+    },
+    "Istanbul University": {
+      "canonical": "Istanbul University",
+      "country": "Türkiye",
+      "region": null,
+      "timezone": "Europe/Istanbul"
+    },
+    "Istituto NAzionale di Fisica Nucleare": {
+      "canonical": "INFN",
+      "country": "Italy",
+      "region": null,
+      "timezone": "Europe/Rome"
+    },
+    "JINR Dubna": {
+      "canonical": "JINR Dubna",
+      "country": "Russia",
+      "region": null,
+      "timezone": "Europe/Moscow"
+    },
+    "JMU-Würzburg": {
+      "canonical": "University of Würzburg",
+      "country": "Germany",
+      "region": null,
+      "timezone": "Europe/Berlin"
+    },
+    "Johannes Gutenberg University Mainz": {
+      "canonical": "Johannes Gutenberg University Mainz",
+      "country": "Germany",
+      "region": null,
+      "timezone": "Europe/Berlin"
+    },
+    "Jozef Stefan Institute": {
+      "canonical": "Jožef Stefan Institute",
+      "country": "Slovenia",
+      "region": null,
+      "timezone": "Europe/Ljubljana"
+    },
+    "Jožef Stefan Institute": {
+      "canonical": "Jožef Stefan Institute",
+      "country": "Slovenia",
+      "region": null,
+      "timezone": "Europe/Ljubljana"
+    },
+    "Julius-Maximilians-Universität Würzburg": {
+      "canonical": "University of Würzburg",
+      "country": "Germany",
+      "region": null,
+      "timezone": "Europe/Berlin"
+    },
+    "Kobayashi-Maskawa-Institute, Nagoya University": {
+      "canonical": "Nagoya University",
+      "country": "Japan",
+      "region": null,
+      "timezone": "Asia/Tokyo"
+    },
+    "Kosice": {
+      "canonical": "Košice",
+      "country": "Slovakia",
+      "region": null,
+      "timezone": "Europe/Bratislava"
+    },
+    "LAPP": {
+      "canonical": "LAPP Annecy",
+      "country": "France",
+      "region": null,
+      "timezone": "Europe/Paris"
+    },
+    "LAPP, CNRS": {
+      "canonical": "LAPP Annecy",
+      "country": "France",
+      "region": null,
+      "timezone": "Europe/Paris"
+    },
+    "LPCA": {
+      "canonical": "LPCA Clermont-Ferrand",
+      "country": "France",
+      "region": null,
+      "timezone": "Europe/Paris"
+    },
+    "LPNHE Paris": {
+      "canonical": "LPNHE Paris",
+      "country": "France",
+      "region": null,
+      "timezone": "Europe/Paris"
+    },
+    "Laboratoire d'Annecy de Physique des Particules (LAPP)": {
+      "canonical": "LAPP Annecy",
+      "country": "France",
+      "region": null,
+      "timezone": "Europe/Paris"
+    },
+    "Laboratoire de Physique Subatomique et de Cosmologie de Grenoble": {
+      "canonical": "LPSC Grenoble",
+      "country": "France",
+      "region": null,
+      "timezone": "Europe/Paris"
+    },
+    "Laboratoire des Deux Infinis - Toulouse (L2IT)": {
+      "canonical": "L2IT Toulouse",
+      "country": "France",
+      "region": null,
+      "timezone": "Europe/Paris"
+    },
+    "Laboratory of Physics, Matter and Radiation, Mohammed 1st University": {
+      "canonical": "Mohammed I University, Oujda",
+      "country": "Morocco",
+      "region": null,
+      "timezone": "Africa/Casablanca"
+    },
+    "Lawrence Berkeley National Laboratory": {
+      "canonical": "Lawrence Berkeley National Laboratory",
+      "country": "United States",
+      "region": "California",
+      "timezone": "America/Los_Angeles"
+    },
+    "Louisiana Tech University": {
+      "canonical": "Louisiana Tech University",
+      "country": "United States",
+      "region": "Louisiana",
+      "timezone": "America/Chicago"
+    },
+    "Manchester": {
+      "canonical": "University of Manchester",
+      "country": "United Kingdom",
+      "region": null,
+      "timezone": "Europe/London"
+    },
+    "Manhattan College": {
+      "canonical": "Manhattan College",
+      "country": "United States",
+      "region": "New York",
+      "timezone": "America/New_York"
+    },
+    "Massachusetts Institute of Technology": {
+      "canonical": "Massachusetts Institute of Technology",
+      "country": "United States",
+      "region": "Massachusetts",
+      "timezone": "America/New_York"
+    },
+    "Max Planck Institute": {
+      "canonical": "Max Planck Institute for Physics",
+      "country": "Germany",
+      "region": null,
+      "timezone": "Europe/Berlin"
+    },
+    "Max Planck Institute for Physics": {
+      "canonical": "Max Planck Institute for Physics",
+      "country": "Germany",
+      "region": null,
+      "timezone": "Europe/Berlin"
+    },
+    "Max-Planck-Institut für Physik": {
+      "canonical": "Max Planck Institute for Physics",
+      "country": "Germany",
+      "region": null,
+      "timezone": "Europe/Berlin"
+    },
+    "McGill University": {
+      "canonical": "McGill University",
+      "country": "Canada",
+      "region": "Quebec",
+      "timezone": "America/Toronto"
+    },
+    "Michigan SU": {
+      "canonical": "Michigan State University",
+      "country": "United States",
+      "region": "Michigan",
+      "timezone": "America/Detroit"
+    },
+    "Michigan State": {
+      "canonical": "Michigan State University",
+      "country": "United States",
+      "region": "Michigan",
+      "timezone": "America/Detroit"
+    },
+    "Michigan State University": {
+      "canonical": "Michigan State University",
+      "country": "United States",
+      "region": "Michigan",
+      "timezone": "America/Detroit"
+    },
+    "NCSR Demokritos": {
+      "canonical": "NCSR Demokritos",
+      "country": "Greece",
+      "region": null,
+      "timezone": "Europe/Athens"
+    },
+    "NIKHEF": {
+      "canonical": "Nikhef",
+      "country": "Netherlands",
+      "region": null,
+      "timezone": "Europe/Amsterdam"
+    },
+    "Nagoya University": {
+      "canonical": "Nagoya University",
+      "country": "Japan",
+      "region": null,
+      "timezone": "Asia/Tokyo"
+    },
+    "Nanjing": {
+      "canonical": "Nanjing University",
+      "country": "China",
+      "region": null,
+      "timezone": "Asia/Shanghai"
+    },
+    "Nanjing University": {
+      "canonical": "Nanjing University",
+      "country": "China",
+      "region": null,
+      "timezone": "Asia/Shanghai"
+    },
+    "Nanjing university": {
+      "canonical": "Nanjing University",
+      "country": "China",
+      "region": null,
+      "timezone": "Asia/Shanghai"
+    },
+    "National Technical University of Athens": {
+      "canonical": "National Technical University of Athens",
+      "country": "Greece",
+      "region": null,
+      "timezone": "Europe/Athens"
+    },
+    "New York University": {
+      "canonical": "New York University",
+      "country": "United States",
+      "region": "New York",
+      "timezone": "America/New_York"
+    },
+    "Nikhef": {
+      "canonical": "Nikhef",
+      "country": "Netherlands",
+      "region": null,
+      "timezone": "Europe/Amsterdam"
+    },
+    "Northern Illinois University": {
+      "canonical": "Northern Illinois University",
+      "country": "United States",
+      "region": "Illinois",
+      "timezone": "America/Chicago"
+    },
+    "Ohio State University": {
+      "canonical": "Ohio State University",
+      "country": "United States",
+      "region": "Ohio",
+      "timezone": "America/New_York"
+    },
+    "Oklahoma State University": {
+      "canonical": "Oklahoma State University",
+      "country": "United States",
+      "region": "Oklahoma",
+      "timezone": "America/Chicago"
+    },
+    "Oklahoma State University System": {
+      "canonical": "Oklahoma State University",
+      "country": "United States",
+      "region": "Oklahoma",
+      "timezone": "America/Chicago"
+    },
+    "Physikalisches Institut Heidelberg": {
+      "canonical": "Heidelberg University",
+      "country": "Germany",
+      "region": null,
+      "timezone": "Europe/Berlin"
+    },
+    "Pontificia Universidad Católica de Chile": {
+      "canonical": "Pontificia Universidad Católica de Chile",
+      "country": "Chile",
+      "region": null,
+      "timezone": "America/Santiago"
+    },
+    "Prague CTU": {
+      "canonical": "Czech Technical University in Prague",
+      "country": "Czechia",
+      "region": null,
+      "timezone": "Europe/Prague"
+    },
+    "Princeton University": {
+      "canonical": "Princeton University",
+      "country": "United States",
+      "region": "New Jersey",
+      "timezone": "America/New_York"
+    },
+    "Rice University": {
+      "canonical": "Rice University",
+      "country": "United States",
+      "region": "Texas",
+      "timezone": "America/Chicago"
+    },
+    "Royal Holloway and Bedford New College": {
+      "canonical": "Royal Holloway, University of London",
+      "country": "United Kingdom",
+      "region": null,
+      "timezone": "Europe/London"
+    },
+    "Royal Holloway, University of London": {
+      "canonical": "Royal Holloway, University of London",
+      "country": "United Kingdom",
+      "region": null,
+      "timezone": "Europe/London"
+    },
+    "SLAC National Accelerator Laboratory": {
+      "canonical": "SLAC National Accelerator Laboratory",
+      "country": "United States",
+      "region": "California",
+      "timezone": "America/Los_Angeles"
+    },
+    "San Francisco State University": {
+      "canonical": "San Francisco State University",
+      "country": "United States",
+      "region": "California",
+      "timezone": "America/Los_Angeles"
+    },
+    "ShanDong University": {
+      "canonical": "Shandong University",
+      "country": "China",
+      "region": null,
+      "timezone": "Asia/Shanghai"
+    },
+    "Shandong University": {
+      "canonical": "Shandong University",
+      "country": "China",
+      "region": null,
+      "timezone": "Asia/Shanghai"
+    },
+    "Shanghai Jiao Tong University": {
+      "canonical": "Shanghai Jiao Tong University",
+      "country": "China",
+      "region": null,
+      "timezone": "Asia/Shanghai"
+    },
+    "Southern Methodist University": {
+      "canonical": "Southern Methodist University",
+      "country": "United States",
+      "region": "Texas",
+      "timezone": "America/Chicago"
+    },
+    "Stanford University": {
+      "canonical": "Stanford University",
+      "country": "United States",
+      "region": "California",
+      "timezone": "America/Los_Angeles"
+    },
+    "Stony Brook": {
+      "canonical": "Stony Brook University",
+      "country": "United States",
+      "region": "New York",
+      "timezone": "America/New_York"
+    },
+    "Stony Brook University": {
+      "canonical": "Stony Brook University",
+      "country": "United States",
+      "region": "New York",
+      "timezone": "America/New_York"
+    },
+    "TRIUMF": {
+      "canonical": "TRIUMF",
+      "country": "Canada",
+      "region": "British Columbia",
+      "timezone": "America/Vancouver"
+    },
+    "TU Dortmund": {
+      "canonical": "TU Dortmund",
+      "country": "Germany",
+      "region": null,
+      "timezone": "Europe/Berlin"
+    },
+    "TUM": {
+      "canonical": "Technical University of Munich",
+      "country": "Germany",
+      "region": null,
+      "timezone": "Europe/Berlin"
+    },
+    "Technical University in Prague": {
+      "canonical": "Czech Technical University in Prague",
+      "country": "Czechia",
+      "region": null,
+      "timezone": "Europe/Prague"
+    },
+    "Technical University of Munich (TUM)": {
+      "canonical": "Technical University of Munich",
+      "country": "Germany",
+      "region": null,
+      "timezone": "Europe/Berlin"
+    },
+    "Technical University of Munich, Max Planck for Physics": {
+      "canonical": "Technical University of Munich",
+      "country": "Germany",
+      "region": null,
+      "timezone": "Europe/Berlin"
+    },
+    "Technion Haifa": {
+      "canonical": "Technion",
+      "country": "Israel",
+      "region": null,
+      "timezone": "Asia/Jerusalem"
+    },
+    "Technische Universität Dortmund": {
+      "canonical": "TU Dortmund",
+      "country": "Germany",
+      "region": null,
+      "timezone": "Europe/Berlin"
+    },
+    "The University of Arizona": {
+      "canonical": "University of Arizona",
+      "country": "United States",
+      "region": "Arizona",
+      "timezone": "America/Phoenix"
+    },
+    "The University of Chicago": {
+      "canonical": "University of Chicago",
+      "country": "United States",
+      "region": "Illinois",
+      "timezone": "America/Chicago"
+    },
+    "The University of Manchester": {
+      "canonical": "University of Manchester",
+      "country": "United Kingdom",
+      "region": null,
+      "timezone": "Europe/London"
+    },
+    "The University of Osaka": {
+      "canonical": "University of Osaka",
+      "country": "Japan",
+      "region": null,
+      "timezone": "Asia/Tokyo"
+    },
+    "Tokyo Metropolitan University": {
+      "canonical": "Tokyo Metropolitan University",
+      "country": "Japan",
+      "region": null,
+      "timezone": "Asia/Tokyo"
+    },
+    "Toulouse": {
+      "canonical": "L2IT Toulouse",
+      "country": "France",
+      "region": null,
+      "timezone": "Europe/Paris"
+    },
+    "Tsung-Dao Lee Institute": {
+      "canonical": "Tsung-Dao Lee Institute",
+      "country": "China",
+      "region": null,
+      "timezone": "Asia/Shanghai"
+    },
+    "Tufts University": {
+      "canonical": "Tufts University",
+      "country": "United States",
+      "region": "Massachusetts",
+      "timezone": "America/New_York"
+    },
+    "UC Irvine": {
+      "canonical": "University of California, Irvine",
+      "country": "United States",
+      "region": "California",
+      "timezone": "America/Los_Angeles"
+    },
+    "UCL": {
+      "canonical": "University College London",
+      "country": "United Kingdom",
+      "region": null,
+      "timezone": "Europe/London"
+    },
+    "UIUC": {
+      "canonical": "University of Illinois Urbana-Champaign",
+      "country": "United States",
+      "region": "Illinois",
+      "timezone": "America/Chicago"
+    },
+    "Universidad Nacional de Colombia": {
+      "canonical": "Universidad Nacional de Colombia",
+      "country": "Colombia",
+      "region": null,
+      "timezone": "America/Bogota"
+    },
+    "Universidad Nacional de La Plata (UNLP)": {
+      "canonical": "Universidad Nacional de La Plata",
+      "country": "Argentina",
+      "region": null,
+      "timezone": "America/Argentina/Buenos_Aires"
+    },
+    "Universidad de Buenos Aires": {
+      "canonical": "Universidad de Buenos Aires",
+      "country": "Argentina",
+      "region": null,
+      "timezone": "America/Argentina/Buenos_Aires"
+    },
+    "Universidad de Valencia - CSIC": {
+      "canonical": "IFIC Valencia",
+      "country": "Spain",
+      "region": null,
+      "timezone": "Europe/Madrid"
+    },
+    "Universitat de Valencia": {
+      "canonical": "IFIC Valencia",
+      "country": "Spain",
+      "region": null,
+      "timezone": "Europe/Madrid"
+    },
+    "University College London": {
+      "canonical": "University College London",
+      "country": "United Kingdom",
+      "region": null,
+      "timezone": "Europe/London"
+    },
+    "University of Adelaide": {
+      "canonical": "University of Adelaide",
+      "country": "Australia",
+      "region": null,
+      "timezone": "Australia/Adelaide"
+    },
+    "University of Arizona": {
+      "canonical": "University of Arizona",
+      "country": "United States",
+      "region": "Arizona",
+      "timezone": "America/Phoenix"
+    },
+    "University of Arziona": {
+      "canonical": "University of Arizona",
+      "country": "United States",
+      "region": "Arizona",
+      "timezone": "America/Phoenix"
+    },
+    "University of Bern": {
+      "canonical": "University of Bern",
+      "country": "Switzerland",
+      "region": null,
+      "timezone": "Europe/Zurich"
+    },
+    "University of Birmingham": {
+      "canonical": "University of Birmingham",
+      "country": "United Kingdom",
+      "region": null,
+      "timezone": "Europe/London"
+    },
+    "University of Bologna": {
+      "canonical": "University of Bologna",
+      "country": "Italy",
+      "region": null,
+      "timezone": "Europe/Rome"
+    },
+    "University of British Columbia": {
+      "canonical": "University of British Columbia",
+      "country": "Canada",
+      "region": "British Columbia",
+      "timezone": "America/Vancouver"
+    },
+    "University of California Irvine": {
+      "canonical": "University of California, Irvine",
+      "country": "United States",
+      "region": "California",
+      "timezone": "America/Los_Angeles"
+    },
+    "University of California Santa Cruz": {
+      "canonical": "University of California, Santa Cruz",
+      "country": "United States",
+      "region": "California",
+      "timezone": "America/Los_Angeles"
+    },
+    "University of California, Berkeley": {
+      "canonical": "University of California, Berkeley",
+      "country": "United States",
+      "region": "California",
+      "timezone": "America/Los_Angeles"
+    },
+    "University of California, Santa Cruz": {
+      "canonical": "University of California, Santa Cruz",
+      "country": "United States",
+      "region": "California",
+      "timezone": "America/Los_Angeles"
+    },
+    "University of California-Irvine": {
+      "canonical": "University of California, Irvine",
+      "country": "United States",
+      "region": "California",
+      "timezone": "America/Los_Angeles"
+    },
+    "University of Cambridge": {
+      "canonical": "University of Cambridge",
+      "country": "United Kingdom",
+      "region": null,
+      "timezone": "Europe/London"
+    },
+    "University of Chicago": {
+      "canonical": "University of Chicago",
+      "country": "United States",
+      "region": "Illinois",
+      "timezone": "America/Chicago"
+    },
+    "University of Edinburgh": {
+      "canonical": "University of Edinburgh",
+      "country": "United Kingdom",
+      "region": null,
+      "timezone": "Europe/London"
+    },
+    "University of Eldoret": {
+      "canonical": "University of Eldoret",
+      "country": "Kenya",
+      "region": null,
+      "timezone": "Africa/Nairobi"
+    },
+    "University of Geneva": {
+      "canonical": "University of Geneva",
+      "country": "Switzerland",
+      "region": null,
+      "timezone": "Europe/Zurich"
+    },
+    "University of Glasgow": {
+      "canonical": "University of Glasgow",
+      "country": "United Kingdom",
+      "region": null,
+      "timezone": "Europe/London"
+    },
+    "University of Illinois Urbana Champaign": {
+      "canonical": "University of Illinois Urbana-Champaign",
+      "country": "United States",
+      "region": "Illinois",
+      "timezone": "America/Chicago"
+    },
+    "University of Illinois Urbana-Champaign": {
+      "canonical": "University of Illinois Urbana-Champaign",
+      "country": "United States",
+      "region": "Illinois",
+      "timezone": "America/Chicago"
+    },
+    "University of Illinois at Chicago": {
+      "canonical": "University of Illinois Chicago",
+      "country": "United States",
+      "region": "Illinois",
+      "timezone": "America/Chicago"
+    },
+    "University of Illinois at Urbana-Champaign": {
+      "canonical": "University of Illinois Urbana-Champaign",
+      "country": "United States",
+      "region": "Illinois",
+      "timezone": "America/Chicago"
+    },
+    "University of Iowa": {
+      "canonical": "University of Iowa",
+      "country": "United States",
+      "region": "Iowa",
+      "timezone": "America/Chicago"
+    },
+    "University of Johannesburg": {
+      "canonical": "University of Johannesburg",
+      "country": "South Africa",
+      "region": null,
+      "timezone": "Africa/Johannesburg"
+    },
+    "University of Liverpool": {
+      "canonical": "University of Liverpool",
+      "country": "United Kingdom",
+      "region": null,
+      "timezone": "Europe/London"
+    },
+    "University of Manchester": {
+      "canonical": "University of Manchester",
+      "country": "United Kingdom",
+      "region": null,
+      "timezone": "Europe/London"
+    },
+    "University of Massachusetts Amherst": {
+      "canonical": "University of Massachusetts Amherst",
+      "country": "United States",
+      "region": "Massachusetts",
+      "timezone": "America/New_York"
+    },
+    "University of Michigan": {
+      "canonical": "University of Michigan",
+      "country": "United States",
+      "region": "Michigan",
+      "timezone": "America/Detroit"
+    },
+    "University of Montreal": {
+      "canonical": "Université de Montréal",
+      "country": "Canada",
+      "region": "Quebec",
+      "timezone": "America/Toronto"
+    },
+    "University of Nebraska-Lincoln": {
+      "canonical": "University of Nebraska-Lincoln",
+      "country": "United States",
+      "region": "Nebraska",
+      "timezone": "America/Chicago"
+    },
+    "University of New Mexico": {
+      "canonical": "University of New Mexico",
+      "country": "United States",
+      "region": "New Mexico",
+      "timezone": "America/Denver"
+    },
+    "University of Oklahoma": {
+      "canonical": "University of Oklahoma",
+      "country": "United States",
+      "region": "Oklahoma",
+      "timezone": "America/Chicago"
+    },
+    "University of Oregon": {
+      "canonical": "University of Oregon",
+      "country": "United States",
+      "region": "Oregon",
+      "timezone": "America/Los_Angeles"
+    },
+    "University of Oxford": {
+      "canonical": "University of Oxford",
+      "country": "United Kingdom",
+      "region": null,
+      "timezone": "Europe/London"
+    },
+    "University of Pennsylvania": {
+      "canonical": "University of Pennsylvania",
+      "country": "United States",
+      "region": "Pennsylvania",
+      "timezone": "America/New_York"
+    },
+    "University of Science and Technology of China": {
+      "canonical": "University of Science and Technology of China",
+      "country": "China",
+      "region": null,
+      "timezone": "Asia/Shanghai"
+    },
+    "University of Science and Technology of China (Hefei)": {
+      "canonical": "University of Science and Technology of China",
+      "country": "China",
+      "region": null,
+      "timezone": "Asia/Shanghai"
+    },
+    "University of Science and Technology of China, USTC, Hefei": {
+      "canonical": "University of Science and Technology of China",
+      "country": "China",
+      "region": null,
+      "timezone": "Asia/Shanghai"
+    },
+    "University of Siegen": {
+      "canonical": "University of Siegen",
+      "country": "Germany",
+      "region": null,
+      "timezone": "Europe/Berlin"
+    },
+    "University of Stavanger": {
+      "canonical": "University of Stavanger",
+      "country": "Norway",
+      "region": null,
+      "timezone": "Europe/Oslo"
+    },
+    "University of Sussex": {
+      "canonical": "University of Sussex",
+      "country": "United Kingdom",
+      "region": null,
+      "timezone": "Europe/London"
+    },
+    "University of Sydney": {
+      "canonical": "University of Sydney",
+      "country": "Australia",
+      "region": null,
+      "timezone": "Australia/Sydney"
+    },
+    "University of Texas at Arlington": {
+      "canonical": "University of Texas at Arlington",
+      "country": "United States",
+      "region": "Texas",
+      "timezone": "America/Chicago"
+    },
+    "University of Texas at Austin": {
+      "canonical": "University of Texas at Austin",
+      "country": "United States",
+      "region": "Texas",
+      "timezone": "America/Chicago"
+    },
+    "University of Texas at Dallas": {
+      "canonical": "University of Texas at Dallas",
+      "country": "United States",
+      "region": "Texas",
+      "timezone": "America/Chicago"
+    },
+    "University of Tokyo": {
+      "canonical": "University of Tokyo",
+      "country": "Japan",
+      "region": null,
+      "timezone": "Asia/Tokyo"
+    },
+    "University of Toronto": {
+      "canonical": "University of Toronto",
+      "country": "Canada",
+      "region": "Ontario",
+      "timezone": "America/Toronto"
+    },
+    "University of Tsukuba": {
+      "canonical": "University of Tsukuba",
+      "country": "Japan",
+      "region": null,
+      "timezone": "Asia/Tokyo"
+    },
+    "University of Victoria": {
+      "canonical": "University of Victoria",
+      "country": "Canada",
+      "region": "British Columbia",
+      "timezone": "America/Vancouver"
+    },
+    "University of Warwick": {
+      "canonical": "University of Warwick",
+      "country": "United Kingdom",
+      "region": null,
+      "timezone": "Europe/London"
+    },
+    "University of Washington": {
+      "canonical": "University of Washington",
+      "country": "United States",
+      "region": "Washington",
+      "timezone": "America/Los_Angeles"
+    },
+    "University of Washington Seattle": {
+      "canonical": "University of Washington",
+      "country": "United States",
+      "region": "Washington",
+      "timezone": "America/Los_Angeles"
+    },
+    "University of Wisconsin": {
+      "canonical": "University of Wisconsin–Madison",
+      "country": "United States",
+      "region": "Wisconsin",
+      "timezone": "America/Chicago"
+    },
+    "Universität Bern": {
+      "canonical": "University of Bern",
+      "country": "Switzerland",
+      "region": null,
+      "timezone": "Europe/Zurich"
+    },
+    "Universität Siegen": {
+      "canonical": "University of Siegen",
+      "country": "Germany",
+      "region": null,
+      "timezone": "Europe/Berlin"
+    },
+    "Université de Montréal": {
+      "canonical": "Université de Montréal",
+      "country": "Canada",
+      "region": "Quebec",
+      "timezone": "America/Toronto"
+    },
+    "Uppsala universitet": {
+      "canonical": "Uppsala University",
+      "country": "Sweden",
+      "region": null,
+      "timezone": "Europe/Stockholm"
+    },
+    "Weizmann Institute of Science": {
+      "canonical": "Weizmann Institute of Science",
+      "country": "Israel",
+      "region": null,
+      "timezone": "Asia/Jerusalem"
+    },
+    "Westmont College": {
+      "canonical": "Westmont College",
+      "country": "United States",
+      "region": "California",
+      "timezone": "America/Los_Angeles"
+    },
+    "Yale University": {
+      "canonical": "Yale University",
+      "country": "United States",
+      "region": "Connecticut",
+      "timezone": "America/New_York"
+    }
+  }
+}
