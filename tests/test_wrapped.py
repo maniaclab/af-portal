@@ -92,6 +92,12 @@ class TestFormatting:
 
     def test_size_picks_a_unit(self):
         assert wrapped.size(2.6e12) == "2.6 TB"
+        assert wrapped.size(123456) == "123 kB"
+
+    def test_counted_word_agrees_with_the_count(self):
+        assert wrapped.counted(1, "minute") == "minute"
+        assert wrapped.counted(2, "minute") == "minutes"
+        assert wrapped.counted(1, "launch", "launches") == "launch"
 
     def test_hour_label(self):
         assert wrapped.hour_label(0) == "12 am"
@@ -114,6 +120,7 @@ class TestRankPhrase:
             "batch users",
         )
         assert "56%" in text and "#180" not in text
+        assert text.startswith("Top ")
 
     def test_missing_rank_says_nothing(self):
         assert wrapped.rank_phrase(None, "batch users") is None
@@ -191,6 +198,50 @@ class TestBuildCards:
         cards = {c["id"]: c for c in wrapped.build_cards(batch_user(), FACILITY, META)}
         assert str(cards["jobs"]["figure"]).startswith("<svg")
         assert str(cards["intro"]["figure"]).startswith("<svg")
+
+
+class TestServicesCard:
+    def _user(self, **blocks):
+        me = batch_user()
+        me.update(blocks)
+        return {c["id"]: c for c in wrapped.build_cards(me, FACILITY, META)}["services"]
+
+    def test_a_trivial_servicex_record_does_not_lead(self):
+        card = self._user(
+            servicex={
+                "requests": 5,
+                "events": 3,
+                "distinct_dids": 2,
+                "input_bytes": 3.2e9,
+                "output_bytes": 412345,
+            },
+            mcp={
+                "tool_calls": 4321,
+                "distinct_tools": 40,
+                "top_tools": [{"tool": "example_tool", "calls": 500}],
+            },
+        )
+        assert "4,321" in card["headline"] and "tool calls" in card["headline"]
+        assert not any("skim factor" in line for line in card["lines"])
+
+    def test_heavy_servicex_use_leads(self):
+        card = self._user(
+            servicex={"requests": 1000, "events": 2_000_000_000, "distinct_dids": 100},
+            mcp={"tool_calls": 12, "distinct_tools": 3, "top_tools": []},
+        )
+        assert "ServiceX delivered" in card["headline"]
+
+    def test_reana_leading_still_says_since_march(self):
+        # REANA covers part of the year, so its card must say so even when
+        # REANA is the headline.
+        card = self._user(reana={"workflows": 7, "run_hours": 12})
+        assert "REANA" in card["headline"]
+        assert any("since March" in line for line in card["lines"])
+
+    def test_singular_counts_read_naturally(self):
+        card = self._user(servicex={"requests": 1, "events": 1, "distinct_dids": 1})
+        assert "1 event." in card["headline"].striptags()
+        assert "1 transform request over 1 dataset" in card["lines"][0].striptags()
 
 
 class TestLoad:
