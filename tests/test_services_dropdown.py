@@ -26,6 +26,10 @@ def flask_app():
     def chat():
         return "chat"
 
+    @app.route("/wrapped2026")
+    def wrapped2026():
+        return "wrapped2026"
+
     return app
 
 
@@ -51,12 +55,15 @@ class TestServicesDropdown:
         html = _render(flask_app, role, [])
         assert 'href="/jupyterlab"' in html
         assert 'href="/chat"' in html
+        assert 'href="/wrapped2026"' in html
         assert 'href="https://reana.af.uchicago.edu/"' in html
         assert "disabled" not in html
 
-    def test_only_internal_jupyterlab_stays_in_same_tab(self, flask_app):
+    def test_only_internal_pages_stay_in_same_tab(self, flask_app):
         html = _render(flask_app, "active", [])
-        assert html.count('target="_blank"') == len(services.SERVICES) - 1
+        # JupyterLab and Wrapped are portal pages; everything else is external.
+        assert html.count('target="_blank"') == len(services.SERVICES) - 2
+        assert re.search(r'href="/wrapped2026"\s*>', html)
 
     def test_disabled_services_are_greyed_out_for_non_admin(self, flask_app):
         html = _render(flask_app, "active", ["jupyterlab", "reana"])
@@ -91,6 +98,7 @@ class TestServicesDropdownDeprecation:
             "Coffea Casa",
             "REANA",
             "Assistant",
+            "Your 2026 Wrapped",
             "JupyterLab (retired)",
         ]
 
@@ -103,6 +111,13 @@ class TestServicesDropdownDeprecation:
     def test_jupyterlab_marked_retired_when_disabled(self, flask_app):
         labels = _labels(_render(flask_app, "active", ["jupyterlab"]))
         assert "(retired)" in labels[-1]
+
+
+class TestWrappedNavEntry:
+    def test_wrapped_is_linked_only_from_services(self):
+        # The Services dropdown is the one place the navbar links to Wrapped.
+        html = (TEMPLATES_DIR / "base.html").read_text()
+        assert "wrapped2026" not in html
 
 
 class TestJupyterLabDeprecationBanner:

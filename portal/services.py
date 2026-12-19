@@ -33,6 +33,7 @@ SERVICES = (
     Service("coffea-casa", "Coffea Casa", url="https://coffea.af.uchicago.edu/"),
     Service("reana", "REANA", url="https://reana.af.uchicago.edu/"),
     Service("assistant", "Assistant", endpoint="chat"),
+    Service("wrapped2026", "Your 2026 Wrapped", endpoint="wrapped2026", new_tab=False),
     Service(
         "jupyterlab",
         "JupyterLab",

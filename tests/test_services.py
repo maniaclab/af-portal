@@ -16,6 +16,11 @@ class TestServiceRegistry:
     def test_get_returns_service_by_key(self):
         assert services.get("jupyterlab").label == "JupyterLab"
 
+    def test_wrapped_is_an_internal_page(self):
+        wrapped = services.get("wrapped2026")
+        assert wrapped.endpoint == "wrapped2026"
+        assert wrapped.new_tab is False
+
     def test_get_unknown_key_raises(self):
         with pytest.raises(KeyError):
             services.get("not-a-service")

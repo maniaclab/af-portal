@@ -21,7 +21,16 @@ import globus_sdk
 from flask import flash, jsonify, redirect, render_template, request, session, url_for
 from flask_qrcode import QRcode
 
-from portal import connect, decorators, downtime, email, jupyterlab, math, services
+from portal import (
+    connect,
+    decorators,
+    downtime,
+    email,
+    jupyterlab,
+    math,
+    services,
+    wrapped,
+)
 from portal.app import app, logger
 from portal.errors import ConnectApiError
 
@@ -395,6 +404,43 @@ def job_queue():
 @decorators.members_only
 def htcondor_usage():
     return render_template("htcondor_usage.html")
+
+
+def _render_wrapped(unix_name, preview_of=None):
+    """Render one user's year-in-review from the precomputed JSON.
+
+    The file is built offline (see wrapped2026/DESIGN.md). Only the requested
+    user's record and the facility totals reach the template.
+    """
+    path = app.config.get("WRAPPED_2026_JSON", "wrapped2026/data/wrapped2026.json")
+    try:
+        data = wrapped.load(path)
+    except (OSError, ValueError):
+        logger.exception("Could not load AF Wrapped data from %s", path)
+        return render_template("404.html"), 404
+    me = data["users"].get(unix_name)
+    if me is None:
+        return render_template("404.html"), 404
+    return render_template(
+        "wrapped2026.html",
+        cards=wrapped.build_cards(me, data["facility"], data["_meta"]),
+        year=data["_meta"]["year"],
+        preview_of=preview_of,
+    )
+
+
+@app.route("/wrapped2026")
+@decorators.members_only
+@decorators.service_enabled("wrapped2026")
+def wrapped2026():
+    # The user comes from the session only, never from the URL.
+    return _render_wrapped(session["unix_name"])
+
+
+@app.route("/admin/wrapped2026/<unix_name>")
+@decorators.admins_only
+def wrapped2026_preview(unix_name):
+    return _render_wrapped(unix_name, preview_of=unix_name)
 
 
 @app.route("/admin/notebooks")
